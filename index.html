@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Memespectiva · votação</title>
+<script src="config.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(ellipse at top,#0b2a7a,#06134a 70%);color:#fff;font-family:Arial,sans-serif;padding:20px;display:flex;flex-direction:column;gap:16px}
+h1{font-family:"Arial Black",Arial,sans-serif;color:#ffcc33;font-size:22px;text-align:center}
+#q{font-size:19px;font-weight:bold;text-align:center;min-height:24px}
+#info{font-size:15px;text-align:center;color:#cfe0ff}
+.b{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:linear-gradient(#1546c9,#0a2a86);border:3px solid #ffcc33;color:#fff;border-radius:40px;padding:14px 16px;font-size:17px;cursor:pointer}
+.b .l{flex:none;width:40px;height:40px;border-radius:50%;background:#ffcc33;color:#06134a;font:900 20px "Arial Black",Arial;display:flex;align-items:center;justify-content:center}
+.b.sel{background:linear-gradient(#d4a017,#ffcc33);color:#06134a}
+.b.sel .l{background:#06134a;color:#ffcc33}
+.b:disabled{opacity:.5}
+#wait{text-align:center;font-size:18px;color:#cfe0ff;margin-top:30px;line-height:1.5}
+</style></head><body>
+<p style="text-align:center;letter-spacing:.25em;color:#8ecae6;font-size:12px">MEMESPECTIVA 2026</p><h1 id="tit">Show do Memelhão</h1>
+<div id="q"></div><div id="alts"></div><div id="info"></div><div id="wait"></div>
+<script>
+const API = String((window.MEMESPECTIVA || {}).API || '').replace(/\/$/, '');
+let id = null; try{ id = localStorage.getItem('memelhao_id'); if(!id){ id = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2)); localStorage.setItem('memelhao_id', id); } }catch(e){ id = String(Math.random()).slice(2); }
+const L = ['A','B','C','D']; let st = {}, meus = {}, sending = false;
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function draw(){
+  const q = document.getElementById('q'), a = document.getElementById('alts'), info = document.getElementById('info'), w = document.getElementById('wait');
+  if(st.aberta && st.pergunta){
+    w.textContent = '';
+    q.textContent = 'Pergunta ' + st.pergunta + ': ' + (st.texto || '');
+    a.innerHTML = (st.alts || []).map((t,j) => '<button class="b' + (meus[st.pergunta] === L[j] ? ' sel' : '') + '" data-a="' + L[j] + '"' + (sending ? ' disabled' : '') + '><span class="l">' + L[j] + '</span><span>' + esc(t) + '</span></button>').join('<div style="height:10px"></div>');
+    a.querySelectorAll('button').forEach(b => b.onclick = () => votar(b.dataset.a));
+    info.textContent = meus[st.pergunta] ? 'Voto registrado: ' + meus[st.pergunta] + '. Dá para trocar até a pergunta fechar.' : 'Toque numa alternativa.';
+  } else {
+    q.textContent = ''; a.innerHTML = ''; info.textContent = '';
+    w.innerHTML = st.fim ? 'Votação encerrada! 🍿<br>Olha o telão.' : (st.iniciado ? 'Aguardando a próxima pergunta… 🍿' : 'O show ainda não começou. 🍿<br>A votação abre no happy hour, pelo telão.') + '<br>Deixe esta página aberta.';
+  }
+}
+async function votar(alt){
+  sending = true; draw();
+  try{
+    const r = await fetch(API + '/memelhao-voto', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({pergunta:st.pergunta, alternativa:alt, votante:id})});
+    const j = await r.json(); if(j.ok) meus[st.pergunta] = alt; else document.getElementById('info').textContent = 'A pergunta já fechou.';
+  }catch(e){ document.getElementById('info').textContent = 'Sem conexão, tente de novo.'; }
+  sending = false; draw();
+}
+async function tick(){ try{ const r = await fetch(API + '/memelhao-estado?t=' + Date.now(), {cache:'no-store'}); const n = await r.json(); const mudou = JSON.stringify(n) !== JSON.stringify(st); st = n; if(n.titulo) document.getElementById('tit').textContent = n.titulo; if(mudou && !sending) draw(); }catch(e){} }
+tick(); setInterval(tick, 2500); draw();
+</script></body></html>
