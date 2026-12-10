@@ -18,6 +18,7 @@ h2{font-size:6vh}
 .badge{position:fixed;top:2vh;left:2vw;font-size:2.4vh;background:#ffcc33;color:#06134a;padding:.6vh 1.2vw;border-radius:30px}
 .q{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto;gap:2vh 2vw;width:100%;height:100%}
 .q .head{grid-column:1/3;display:flex;justify-content:space-between;align-items:center}
+.q .head .valendo{font-size:3.4vh;color:#06134a;background:linear-gradient(#ffe27a,#ffcc33);padding:.8vh 2vw;border-radius:40px;box-shadow:0 0 25px #ffcc3388}
 .q .head .num{font-size:3vh;color:#ffcc33}
 .q .head .timer{font-size:5vh;color:#ffcc33;min-width:12vh;text-align:center;border:4px solid #ffcc33;border-radius:50%;padding:1vh 0}
 .q .vis{grid-column:1/3;display:flex;align-items:center;justify-content:center;gap:3vw;min-height:0}
@@ -88,7 +89,7 @@ S.push({t:'abertura'});
 S.push({t:'titulo', h:'Memespectiva 2026', sub:'A retrospectiva que ninguém pediu, em memes'});
 D.retro.forEach((m,i) => S.push({t:'retro', m, i, n:D.retro.length}));
 S.push({t:'titulo', h:'Agora valendo!', sub:'Aponte a câmera para o QR code e vote pelo celular'});
-D.perguntas.forEach((p,i) => S.push({t:'pergunta', p, i}));
+D.perguntas.forEach((p,i) => { if(p.vinheta) S.push({t:'vinheta', p, i}); S.push({t:'pergunta', p, i}); });
 S.push({t:'apuracao'});
 D.perguntas.forEach((p,i) => S.push({t:'resultado', p, i}));
 S.push({t:'podio'});
@@ -130,6 +131,13 @@ function render(){
     return;
   }
   if(s.t === 'abertura'){ stage.innerHTML = mediaHtml(media.abertura, D.titulo); const v = stage.querySelector('video'); if(v){ v.onended = () => next(); v.play().catch(()=>{}); } return; }
+  if(s.t === 'vinheta'){
+    const v = media['vinheta' + s.p.numero];
+    if(!v || v.kind !== 'video' && v.kind !== 'img'){ stage.innerHTML = '<div class="center"><p class="sub">' + esc(s.p.valendo || '') + '</p><h1 class="gold">Posso perguntar?</h1>' + (v && v.kind === 'erro' ? '<p class="err">vinheta ' + esc(s.p.vinheta) + ' não encontrada</p>' : '') + '</div>'; return; }
+    stage.innerHTML = mediaHtml(v, 'Posso perguntar?');
+    const el = stage.querySelector('video'); if(el){ el.currentTime = 0; el.onended = () => next(); el.play().catch(()=>{}); }
+    return;
+  }
   if(s.t === 'titulo'){ stage.innerHTML = '<div class="center"><h1 class="gold">' + esc(s.h) + '</h1><p class="sub">' + esc(s.sub) + '</p></div>'; return; }
   if(s.t === 'retro'){
     stage.innerHTML = '<div class="retro"><span class="badge">#' + (s.i+1) + '</span><img src="' + thumb(s.m.id) + '">' + (s.m.legenda ? '<p class="leg">“' + esc(s.m.legenda) + '”</p>' : '') + '</div>';
@@ -139,7 +147,7 @@ function render(){
   if(s.t === 'pergunta'){
     const p = s.p;
     const vis = p.tipo === 'meme' && p.arquivo_id ? '<img src="' + thumb(p.arquivo_id) + '">' : '<div class="ptxt gold">' + esc(p.pergunta) + '</div>';
-    stage.innerHTML = '<div class="q"><div class="head"><span class="num">PERGUNTA ' + (s.i+1) + ' DE ' + D.perguntas.length + ' · ' + esc(p.tipo === 'meme' ? p.pergunta : D.titulo) + '</span><span class="timer" id="tm">' + D.segPergunta + '</span></div>'
+    stage.innerHTML = '<div class="q"><div class="head"><span class="num">PERGUNTA ' + (s.i+1) + ' DE ' + D.perguntas.length + ' · ' + esc(p.tipo === 'meme' ? p.pergunta : D.titulo) + '</span>' + (p.valendo ? '<span class="valendo">' + esc(p.valendo) + '</span>' : '') + '<span class="timer" id="tm">' + D.segPergunta + '</span></div>'
       + '<div class="vis">' + vis + '<div class="qr"><div class="qrbox">' + QRSVG + '</div><span>' + esc(VOTE_URL.replace(/^https?:\/\//, '')) + '</span><span class="votos" id="vt">0 votos</span></div></div>' + altsHtml(p) + '</div>';
     post('/memelhao-controle', {k:K, acao:'abrir', pergunta:p.numero, texto:p.pergunta, tipo:p.tipo, alts:p.alts, titulo:D.titulo});
     let t = D.segPergunta; const tm = document.getElementById('tm');
@@ -205,9 +213,9 @@ async function start(k){
   }catch(e){ if(err) err.textContent = 'Não consegui falar com o n8n: ' + e; return; }
   buildSlides(); cur = 0; render();
   D.retro.concat(D.perguntas.filter(p => p.arquivo_id).map(p => ({id:p.arquivo_id}))).forEach(m => { const i = new Image(); i.src = thumb(m.id); });
-  await Promise.all([loadMedia('abertura', CFG.VIDEO_ABERTURA, D.videoAbertura), loadMedia('apuracao', CFG.MIDIA_APURACAO, D.midiaApuracao)]);
+  await Promise.all([loadMedia('abertura', CFG.VIDEO_ABERTURA, D.videoAbertura), loadMedia('apuracao', CFG.MIDIA_APURACAO, D.midiaApuracao), ...D.perguntas.filter(p => p.vinheta).map(p => loadMedia('vinheta' + p.numero, /^https?:/.test(p.vinheta) || p.vinheta.includes('/') ? p.vinheta : 'assets/' + p.vinheta, ''))]);
   const st = k => !media[k] ? 'não configurado' : media[k].kind === 'erro' ? 'ERRO (' + media[k].msg + ')' : 'ok, ' + media[k].src;
-  const el = document.getElementById('ld'); if(el) el.innerHTML = 'Abertura: ' + esc(st('abertura')) + '<br>Apuração: ' + esc(st('apuracao')) + '<br>' + D.retro.length + ' memes na Memespectiva · ' + D.perguntas.length + ' perguntas';
+  const el = document.getElementById('ld'); if(el) el.innerHTML = 'Abertura: ' + esc(st('abertura')) + '<br>Apuração: ' + esc(st('apuracao')) + '<br>Vinhetas: ' + D.perguntas.filter(p => p.vinheta).map(p => p.numero + ' ' + (media['vinheta' + p.numero] && media['vinheta' + p.numero].kind !== 'erro' ? 'ok' : 'FALTA ' + esc(p.vinheta))).join(' · ') + '<br>' + D.retro.length + ' memes na Memespectiva · ' + D.perguntas.length + ' perguntas';
   post('/memelhao-controle', {k:K, acao:'reset', titulo:D.titulo});
 }
 buildSlides(); render();
