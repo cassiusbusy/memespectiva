@@ -135,7 +135,9 @@ function driveId(v){ v = String(v||'').trim(); if(!v) return ''; const m = v.mat
 function ytId(v){ const m = String(v||'').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : ''; }
 
 async function blobMedia(url){ const r = await fetch(url, {cache:'no-store'}); if(!r.ok) throw new Error('HTTP ' + r.status); const b = await r.blob(); if(!b.size || b.type.startsWith('text/') || b.type.includes('json')) throw new Error('sem mídia'); const isVid = b.type.startsWith('video') || /\.(mp4|webm|mov)(\?|$)/i.test(url); const isAud = b.type.startsWith('audio') || /\.(mp3|m4a|ogg|wav|aac)(\?|$)/i.test(url); return {kind: isAud ? 'audio' : isVid ? 'video' : 'img', url: URL.createObjectURL(b)}; }
-async function loadMedia(key, local, v){
+function chaveDoSlide(s){ return !s ? '' : s.t === 'abertura' ? 'abertura' : s.t === 'apuracao' ? 'apuracao' : s.t === 'final' ? 'final' : s.t === 'vinheta' ? 'vinheta' + s.p.numero : ''; }
+async function loadMedia(key, local, v){ await carregaMedia(key, local, v); if(typeof S !== 'undefined' && chaveDoSlide(S[cur]) === key) render(); atualizaStatus(); }
+async function carregaMedia(key, local, v){
   if(local){ try{ media[key] = await blobMedia(local); media[key].src = 'arquivo ' + local; return; }catch(e){} }
   if(!v){ media[key] = null; return; }
   const yt = ytId(v);
@@ -153,13 +155,14 @@ if(!D) return;
 S.push({t:'abertura'});
 S.push({t:'titulo', h:'Agora valendo!', sub:'Aponte a câmera para o QR code e vote pelo celular'});
 D.perguntas.forEach((p,i) => { if(p.vinheta) S.push({t:'vinheta', p, i}); S.push({t:'pergunta', p, i}); });
+S.push({t:'apuracao'});
 S.push({t:'titulo', h:'Memespectiva 2026', sub:'A retrospectiva que ninguém pediu, em memes', musica:true});
 D.retro.forEach((m,i) => S.push({t:'retro', m, i, n:D.retro.length, musica:true}));
 const art = D.artigos || [], prev = D.previsoes || [];
 if(art.length){ S.push({t:'titulo', h:'Lei Complementar do Happy Hour nº 1/2026', sub:'Artigos propostos pelo setor'}); art.forEach((x,i) => S.push({t:'artigo', x, i, n:art.length})); }
 if(prev.length){ S.push({t:'titulo', h:'Previsões 2027', sub:'Inteligência Real × Inteligência Alucinatória'}); prev.forEach((x,i) => S.push({t:'previsao', x, i, n:prev.length})); }
 if(D.videoFinal || CFG.VIDEO_FINAL) S.push({t:'final'});
-S.push({t:'apuracao'});
+S.push({t:'titulo', h:'E agora… o resultado!', sub:'Os votos que ninguém queimou'});
 D.perguntas.forEach((p,i) => S.push({t:'resultado', p, i}));
 S.push({t:'podio'});
 if(D.mostrarLocal) S.push({t:'local'});
@@ -203,7 +206,8 @@ async function getRes(){ try{ const r = await fetch(API + '/memelhao-resultado?k
 function setProg(ms){ prog.style.transition='none'; prog.style.width='0'; if(ms){ void prog.offsetWidth; prog.style.transition='width '+ms+'ms linear'; prog.style.width='100%'; } }
 
 function mediaHtml(m, label){
-  if(!m) return '<div class="center"><h2 class="gold">' + esc(label) + '</h2><p class="sub">(sem mídia configurada: aperte →)</p></div>';
+  if(m === undefined) return '<div class="center"><h2 class="gold">' + esc(label) + '</h2><p class="sub">Carregando o vídeo… ele começa sozinho assim que chegar.</p></div>';
+  if(!m) return '<div class="center"><h2 class="gold">' + esc(label) + '</h2><p class="sub">Nenhum vídeo cadastrado para esta parte. Aperte → para seguir.</p></div>';
   if(m.kind === 'yt') return '<iframe src="https://www.youtube.com/embed/' + m.id + '?autoplay=1&rel=0" allow="autoplay; fullscreen"></iframe>';
   if(m.kind === 'video') return '<video class="media" src="' + m.url + '" autoplay playsinline></video>';
   if(m.kind === 'img') return '<img class="media" src="' + m.url + '">';
@@ -273,6 +277,7 @@ function render(){
   if(s.t === 'abertura'){ stage.innerHTML = mediaHtml(media.abertura, D.titulo); const v = stage.querySelector('video'); if(v){ v.onended = () => next(); v.play().catch(()=>{}); } return; }
   if(s.t === 'vinheta'){
     const v = media['vinheta' + s.p.numero];
+    if(v === undefined){ stage.innerHTML = mediaHtml(undefined, 'Posso perguntar?'); return; }
     if(!v || v.kind !== 'video' && v.kind !== 'img'){ stage.innerHTML = '<div class="center"><p class="sub">' + esc(s.p.valendo || '') + '</p><img class="logo" src="assets/logo.png" alt="" style="max-height:30vh;margin:0 auto 2vh"><h1 class="gold" style="font-style:italic">Posso perguntar?</h1>' + (v && v.kind === 'erro' ? '<p class="err">vinheta ' + esc(s.p.vinheta) + ' não encontrada</p>' : '') + '</div>'; return; }
     stage.innerHTML = mediaHtml(v, 'Posso perguntar?');
     const el = stage.querySelector('video'); if(el){ el.currentTime = 0; el.onended = () => next(); el.play().catch(()=>{}); }
@@ -316,6 +321,7 @@ function render(){
     const v = stage.querySelector('video'); if(v){ v.play().catch(()=>{}); }
     return;
   }
+  if(s.t === 'resultado' && !(resultado && resultado.local)){ stage.innerHTML = '<div class="center"><h2 class="gold">Contando os votos…</h2></div>'; getRes().then(() => { resultado = resultado || {}; if(!resultado.local) resultado.local = []; if(S[cur] === s) render(); }); return; }
   if(s.t === 'resultado'){
     const p = s.p, c = counts(p.numero), tot = c.total || 0;
     const max = Math.max(...L.map(x => c.counts[x] || 0));
@@ -360,6 +366,17 @@ document.addEventListener('keydown', e => {
   else if(e.key === 'i' || e.key === 'I') ajuda('I');
   else if(e.key === 'f' || e.key === 'F'){ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
 });
+function atualizaStatus(){
+  if(!D) return;
+  const el = document.getElementById('ld'); if(!el) return;
+  const st = k => media[k] === undefined ? 'carregando…' : !media[k] ? 'não cadastrado' : media[k].kind === 'erro' ? 'ERRO (' + media[k].msg + ')' : 'ok';
+  const vs = D.perguntas.filter(p => p.vinheta);
+  const pend = ['abertura','apuracao','musica','final', ...vs.map(p => 'vinheta' + p.numero)].filter(k => media[k] === undefined).length;
+  el.innerHTML = (pend ? '<b style="color:#ffe27a">Carregando vídeos (' + pend + ' faltando)… espere antes de começar</b>' : '<b style="color:#8f8">Tudo carregado ✔</b>')
+    + '<br>Abertura: ' + esc(st('abertura')) + ' · Bob Esponja: ' + esc(st('apuracao')) + ' · Música: ' + esc(st('musica')) + ' · Vídeo final: ' + esc(st('final'))
+    + '<br>Vinhetas: ' + vs.map(p => p.numero + ' ' + esc(st('vinheta' + p.numero))).join(' · ')
+    + '<br>' + D.retro.length + ' memes na Memespectiva · ' + D.perguntas.length + ' perguntas · ' + (D.artigos||[]).length + ' artigos · ' + (D.previsoes||[]).length + ' previsões';
+}
 async function start(k){
   const err = document.getElementById('kerr');
   try{
@@ -371,8 +388,7 @@ async function start(k){
   buildSlides(); cur = 0; render();
   D.retro.concat(D.perguntas.filter(p => p.arquivo_id).map(p => ({id:p.arquivo_id})), ...D.perguntas.map(p => p.opcoes || [])).forEach(m => { const i = new Image(); i.src = thumb(m.id); });
   await Promise.all([loadMedia('abertura', CFG.VIDEO_ABERTURA, D.videoAbertura), loadMedia('apuracao', CFG.MIDIA_APURACAO, D.midiaApuracao), loadMedia('musica', CFG.MUSICA_RETRO, D.musicaRetro), loadMedia('final', CFG.VIDEO_FINAL, D.videoFinal), ...D.perguntas.filter(p => p.vinheta).map(p => { const v = p.vinheta; const remoto = /drive\.google|youtu|^[-\w]{25,}$/.test(v); return loadMedia('vinheta' + p.numero, remoto ? '' : (/^https?:/.test(v) || v.includes('/') ? v : 'assets/' + v), remoto ? v : ''); })]);
-  const st = k => !media[k] ? 'não configurado' : media[k].kind === 'erro' ? 'ERRO (' + media[k].msg + ')' : 'ok, ' + media[k].src;
-  const el = document.getElementById('ld'); if(el) el.innerHTML = 'Abertura: ' + esc(st('abertura')) + '<br>Apuração: ' + esc(st('apuracao')) + '<br>Música da Memespectiva: ' + esc(st('musica')) + ' · Vídeo final: ' + esc(st('final')) + '<br>Vinhetas: ' + D.perguntas.filter(p => p.vinheta).map(p => p.numero + ' ' + (media['vinheta' + p.numero] && media['vinheta' + p.numero].kind !== 'erro' ? 'ok' : 'FALTA ' + esc(p.vinheta))).join(' · ') + '<br>' + D.retro.length + ' memes na Memespectiva · ' + D.perguntas.length + ' perguntas';
+  atualizaStatus();
   post('/memelhao-controle', {k:K, acao:'reset', titulo:D.titulo});
 }
 buildSlides(); render();
