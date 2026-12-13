@@ -14,25 +14,37 @@ h1{font-family:"Arial Black",Arial,sans-serif;color:#ffcc33;font-size:22px;text-
 .b.sel{background:linear-gradient(180deg,#ffe98a,#ffc61a 60%,#d99a00);color:#3a1a00;text-shadow:none}
 
 .b:disabled{opacity:.5}
+.tela{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.tela img{max-width:100%;max-height:52vh;border:3px solid #ffd54a;border-radius:10px;box-shadow:0 8px 24px #000a;background:#000}
+.tela .tt{font:italic 900 14px 'Arial Black',Arial;color:#ffe27a;text-transform:uppercase;letter-spacing:.05em}
+.tela .tx{font:18px/1.45 Georgia,serif;white-space:pre-line}
+.tela .ex{font:16px/1.45 Georgia,serif;color:#cfe0ff;white-space:pre-line}
+.qimg{display:block;margin:0 auto 6px;max-width:100%;max-height:32vh;border:3px solid #ffd54a;border-radius:10px;background:#000}
 #wait{text-align:center;font-size:18px;color:#cfe0ff;margin-top:30px;line-height:1.5}
 </style></head><body>
 <p style="text-align:center;letter-spacing:.25em;color:#8ecae6;font-size:12px">MEMESPECTIVA 2026</p><img class="logo" src="assets/logo.png" alt="Show do Memelhão"><h1 id="tit" style="display:none">Show do Memelhão</h1>
-<div id="q"></div><div id="alts"></div><div id="info"></div><div id="wait"></div>
+<div id="tela"></div><div id="q"></div><div id="alts"></div><div id="info"></div><div id="wait"></div>
 <script>
 const API = String((window.MEMESPECTIVA || {}).API || '').replace(/\/$/, '');
 let id = null; try{ id = localStorage.getItem('memelhao_id'); if(!id){ id = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2)); localStorage.setItem('memelhao_id', id); } }catch(e){ id = String(Math.random()).slice(2); }
-const L = ['A','B','C','D']; let st = {}, meus = {}, sending = false;
+const L = ['A','B','C','D'];
+const TH = (id, w) => 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w' + (w || 800); let st = {}, meus = {}, sending = false;
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function draw(){
   const q = document.getElementById('q'), a = document.getElementById('alts'), info = document.getElementById('info'), w = document.getElementById('wait');
+  const tl = document.getElementById('tela');
   if(st.aberta && st.pergunta){
-    w.textContent = '';
+    w.textContent = ''; tl.innerHTML = st.img ? '<img class="qimg" src="' + TH(st.img) + '" alt="meme">' : '';
     q.textContent = 'Pergunta ' + st.pergunta + ': ' + (st.texto || '');
     a.innerHTML = (st.alts || []).map((t,j) => '<button class="b' + (meus[st.pergunta] === L[j] ? ' sel' : '') + '" data-a="' + L[j] + '"' + (sending ? ' disabled' : '') + '><span class="l">' + L[j] + '</span>' + (st.imgs && st.imgs[j] ? '<img src="https://drive.google.com/thumbnail?id=' + encodeURIComponent(st.imgs[j]) + '&sz=w400" alt="">' : '') + '<span>' + esc(t) + '</span></button>').join('<div style="height:10px"></div>');
     a.querySelectorAll('button').forEach(b => b.onclick = () => votar(b.dataset.a));
     info.textContent = meus[st.pergunta] ? 'Voto registrado: ' + meus[st.pergunta] + '. Dá para trocar até a pergunta fechar.' : 'Toque numa alternativa.';
   } else {
     q.textContent = ''; a.innerHTML = ''; info.textContent = '';
+    const t = st.tela;
+    if(t && t.tipo === 'meme'){ tl.innerHTML = '<div class="tela"><span class="tt">' + esc(t.titulo) + '</span><img src="' + TH(t.id, 1200) + '" alt="meme">' + (t.texto ? '<span class="ex">“' + esc(t.texto) + '”</span>' : '') + '</div>'; w.textContent = ''; return; }
+    if(t && t.tipo === 'texto'){ tl.innerHTML = '<div class="tela"><span class="tt">' + esc(t.titulo) + '</span><span class="tx">' + esc(t.texto) + '</span>' + (t.extra ? '<span class="ex">' + esc(t.extra) + '</span>' : '') + '</div>'; w.textContent = ''; return; }
+    tl.innerHTML = '';
     w.innerHTML = st.fim ? 'Votação encerrada! 🍿<br>Olha o telão.' : (st.iniciado ? 'Aguardando a próxima pergunta… 🍿' : 'O show ainda não começou. 🍿<br>A votação abre no happy hour, pelo telão.') + '<br>Deixe esta página aberta.';
   }
 }

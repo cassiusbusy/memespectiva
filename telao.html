@@ -31,16 +31,44 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:
 .cx{text-align:center}
 .cx .v{background:linear-gradient(180deg,#fff6a8,#ffd400 70%,#e0ac00);color:#b5121b;border:.3vh solid #7a4b00;border-radius:.6vh;font-size:4vh;line-height:6vh;
  box-shadow:0 .4vh .8vh #0008;white-space:nowrap;overflow:hidden}
-.cx .t{margin-top:.6vh;font-size:1.8vh;font-style:italic;text-transform:uppercase;text-shadow:.2vh .2vh 0 #0008}
+.cx .t{margin-top:.6vh;font-size:1.6vh;line-height:1.15;font-style:italic;text-transform:uppercase;text-shadow:.2vh .2vh 0 #0008}
 .palco{position:relative;display:flex;align-items:center;justify-content:center;padding:4vh 3vw}
 .palco .meme{max-width:100%;max-height:84vh;object-fit:contain;border:.6vh solid #ffd54a;border-radius:1.2vh;box-shadow:0 2vh 5vh #000c;background:#000}
 .grade{display:grid;grid-template-columns:1fr 1fr;gap:2.4vh 2vw;width:100%;height:100%}
 .grade .g{position:relative;display:flex;align-items:center;justify-content:center;min-height:0}
 .grade img{max-width:100%;max-height:40vh;object-fit:contain;border:.5vh solid #ffd54a;border-radius:1vh;box-shadow:0 1.4vh 3vh #000c;background:#000}
 .grade .l,.mini .l{position:absolute;top:-1.6vh;left:-1vw;width:6vh;height:6vh;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#dfe6ff 60%,#9fb2e8);color:#1747c4;border:.35vh solid #0c2a82;display:flex;align-items:center;justify-content:center;font-size:3.2vh;box-shadow:0 .4vh .8vh #0008}
-.qrc{position:absolute;right:1.6vw;bottom:2vh;display:flex;align-items:center;gap:.8vw;background:#04103fcc;border:.3vh solid #ffd54a;border-radius:1.2vh;padding:.8vh .8vw;font:bold 1.7vh Arial,sans-serif;color:#fff}
+.qrc{position:absolute;z-index:6;right:1.6vw;bottom:2vh;display:flex;align-items:center;gap:.8vw;background:#04103fcc;border:.3vh solid #ffd54a;border-radius:1.2vh;padding:.8vh .8vw;font:bold 1.7vh Arial,sans-serif;color:#fff}
 .qrc .qrbox{width:13vh;height:13vh;padding:.6vh}
 .qrc span{max-width:12vw;line-height:1.3}
+.qrc b{font-size:2.6vh;color:#ffe27a}
+.cx{cursor:pointer}.cx .v.ico{font-size:3.6vh}
+.cx.usada .v{filter:grayscale(.8) brightness(.75)}.cx.usada .t{opacity:.55;text-decoration:line-through}
+.ovl{position:absolute;inset:6vh 4vw;display:flex;flex-direction:column;justify-content:center;gap:1.6vh;padding:4vh 3vw;border-radius:2vh;z-index:5;
+ background:linear-gradient(180deg,#0c2a82f2,#04103ff2);border:.5vh solid #ffd54a;box-shadow:0 2vh 6vh #000d;animation:pop .35s ease-out}
+.ovl h3{font-size:4vh;color:#ffe27a;font-style:italic;text-transform:uppercase}
+.ovl .ub{display:grid;grid-template-columns:6vh 1fr 9vh;align-items:center;gap:1vw}
+.ovl .ub .l{width:5.6vh;height:5.6vh;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#dfe6ff 60%,#9fb2e8);color:#1747c4;border:.3vh solid #0c2a82;display:flex;align-items:center;justify-content:center;font-size:3vh}
+.ovl .ub .tr{height:5vh;background:#ffffff1c;border-radius:.8vh;overflow:hidden}.ovl .ub .tr div{height:100%;width:0;background:linear-gradient(90deg,#d4a017,#ffcc33);transition:width 1.2s ease-out}
+.ovl .ub .n{font-size:3vh;text-align:right}
+.ovl .parecer{font:italic 3.4vh Georgia,serif;line-height:1.35;color:#fff}
+.ovl .carimbo{align-self:flex-end;transform:rotate(-8deg);border:.5vh solid #ff5a4f;color:#ff5a4f;padding:.6vh 1.6vw;border-radius:1vh;font-size:3vh;letter-spacing:.1em}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+.retro img{animation:kb var(--seg,5s) ease-out both}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.06)}}
+.doc{width:min(88vw,1500px);display:flex;flex-direction:column;gap:2.4vh}
+.doc .cab{display:flex;align-items:center;gap:2vw}.doc .cab img{max-height:12vh}
+.doc .cab h2{font-size:4.4vh;font-style:italic;text-transform:uppercase;color:#ffe27a}
+.folha{background:#fffdf3;color:#1a1a1a;border-radius:1.2vh;padding:4vh 4vw;box-shadow:0 2vh 5vh #000c;font:3.2vh/1.45 Georgia,serif;border-left:1.4vh solid #b5121b}
+.folha b{font-family:"Arial Black",Arial,sans-serif;color:#b5121b}
+.folha .par{margin-top:2.4vh;font-size:2.8vh;color:#333}
+.folha .ass{margin-top:3vh;text-align:right;font:italic 2.4vh Georgia,serif;color:#555}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:2.4vw}
+.pv{border-radius:1.6vh;padding:3.4vh 2.4vw;box-shadow:0 2vh 5vh #000c;font:2.9vh/1.45 Georgia,serif}
+.pv h3{font:italic 900 2.6vh "Arial Black",Arial;text-transform:uppercase;margin-bottom:1.6vh}
+.pv.real{background:#fffdf3;color:#1a1a1a;border-top:1.2vh solid #1747c4}.pv.real h3{color:#1747c4}
+.pv.aluc{background:linear-gradient(160deg,#3b0b6e,#7a1fa2);color:#fff;border-top:1.2vh solid #ff7af5}.pv.aluc h3{color:#ffb3f7}
+.quem{text-align:center;font:italic 2.6vh Georgia,serif;color:#cfe0ff}
 #stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:3vh 4vw}
 .bar .thumb{width:9vh;height:7vh;object-fit:cover;border-radius:.6vh;border:.3vh solid #ffd54a}
 .gold{color:#ffcc33;text-shadow:0 0 18px #ffcc3366}
@@ -89,7 +117,7 @@ h2{font-size:6vh}
 .qrbox{background:#fff;padding:1vh;border-radius:8px;width:20vh;height:20vh}.qrbox svg{width:100%;height:100%}
 iframe{width:90vw;height:85vh;border:0;border-radius:8px}
 .err{color:#ff8a8a;font-family:Arial,sans-serif;font-size:2vh;margin-top:2vh}
-</style></head><body><div id="stage"></div><div id="prog"></div><div id="hint">→ avança · ← volta · F tela cheia · espaço pausa a retrospectiva</div>
+</style></head><body><div id="stage"></div><div id="prog"></div><div id="hint">→ avança · ← volta · F tela cheia · espaço pausa a retrospectiva · U universitários · I IPPUC</div>
 <script>
 const CFG = window.MEMESPECTIVA || {};
 const API = String(CFG.API || '').replace(/\/$/, '');
@@ -106,7 +134,7 @@ let resultado = null;
 function driveId(v){ v = String(v||'').trim(); if(!v) return ''; const m = v.match(/[-\w]{25,}/); return m ? m[0] : v; }
 function ytId(v){ const m = String(v||'').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : ''; }
 
-async function blobMedia(url){ const r = await fetch(url, {cache:'no-store'}); if(!r.ok) throw new Error('HTTP ' + r.status); const b = await r.blob(); if(!b.size || b.type.startsWith('text/') || b.type.includes('json')) throw new Error('sem mídia'); const isVid = b.type.startsWith('video') || /\.(mp4|webm|mov)(\?|$)/i.test(url); return {kind: isVid ? 'video' : 'img', url: URL.createObjectURL(b)}; }
+async function blobMedia(url){ const r = await fetch(url, {cache:'no-store'}); if(!r.ok) throw new Error('HTTP ' + r.status); const b = await r.blob(); if(!b.size || b.type.startsWith('text/') || b.type.includes('json')) throw new Error('sem mídia'); const isVid = b.type.startsWith('video') || /\.(mp4|webm|mov)(\?|$)/i.test(url); const isAud = b.type.startsWith('audio') || /\.(mp3|m4a|ogg|wav|aac)(\?|$)/i.test(url); return {kind: isAud ? 'audio' : isVid ? 'video' : 'img', url: URL.createObjectURL(b)}; }
 async function loadMedia(key, local, v){
   if(local){ try{ media[key] = await blobMedia(local); media[key].src = 'arquivo ' + local; return; }catch(e){} }
   if(!v){ media[key] = null; return; }
@@ -123,21 +151,53 @@ S.length = 0;
 S.push({t:'loading'});
 if(!D) return;
 S.push({t:'abertura'});
-S.push({t:'titulo', h:'Memespectiva 2026', sub:'A retrospectiva que ninguém pediu, em memes'});
-D.retro.forEach((m,i) => S.push({t:'retro', m, i, n:D.retro.length}));
 S.push({t:'titulo', h:'Agora valendo!', sub:'Aponte a câmera para o QR code e vote pelo celular'});
 D.perguntas.forEach((p,i) => { if(p.vinheta) S.push({t:'vinheta', p, i}); S.push({t:'pergunta', p, i}); });
+S.push({t:'titulo', h:'Memespectiva 2026', sub:'A retrospectiva que ninguém pediu, em memes', musica:true});
+D.retro.forEach((m,i) => S.push({t:'retro', m, i, n:D.retro.length, musica:true}));
+const art = D.artigos || [], prev = D.previsoes || [];
+if(art.length){ S.push({t:'titulo', h:'Lei Complementar do Happy Hour nº 1/2026', sub:'Artigos propostos pelo setor'}); art.forEach((x,i) => S.push({t:'artigo', x, i, n:art.length})); }
+if(prev.length){ S.push({t:'titulo', h:'Previsões 2027', sub:'Inteligência Real × Inteligência Alucinatória'}); prev.forEach((x,i) => S.push({t:'previsao', x, i, n:prev.length})); }
+if(D.videoFinal || CFG.VIDEO_FINAL) S.push({t:'final'});
 S.push({t:'apuracao'});
 D.perguntas.forEach((p,i) => S.push({t:'resultado', p, i}));
 S.push({t:'podio'});
 if(D.mostrarLocal) S.push({t:'local'});
 S.push({t:'fim'});
 }
-
+// ---------- música da Memespectiva (volume sobe ao longo da retrospectiva) ----------
+let musica = null, volAlvo = 0, volTimer = null;
+function musicaPara(s){
+  const m = media.musica;
+  if(!m || m.kind !== 'audio') return;
+  if(!musica){ musica = new Audio(m.url); musica.loop = true; musica.volume = 0; }
+  if(s && s.musica){
+    volAlvo = s.t === 'retro' ? 0.3 + 0.7 * (s.n > 1 ? s.i/(s.n-1) : 1) : 0.25;
+    if(musica.paused && !paused) musica.play().catch(()=>{});
+  } else volAlvo = 0;
+  clearInterval(volTimer);
+  volTimer = setInterval(() => { const d = volAlvo - musica.volume; if(Math.abs(d) < 0.02){ musica.volume = volAlvo; clearInterval(volTimer); if(volAlvo === 0) musica.pause(); } else musica.volume = Math.min(1, Math.max(0, musica.volume + Math.sign(d)*0.02)); }, 60);
+}
+// ---------- o que o celular mostra (espelho do telão) ----------
+let ultimaTela = '';
+function telaPara(s){
+  if(!D || s.t === 'pergunta' || s.t === 'loading') return;
+  let t = null;
+  if(s.t === 'retro') t = {tipo:'meme', id:s.m.id, titulo:'Memespectiva 2026 · #' + (s.i+1) + ' de ' + s.n, texto:s.m.legenda || ''};
+  else if(s.t === 'artigo') t = {tipo:'texto', titulo:'Lei Complementar do Happy Hour nº 1/2026 · Art. ' + (s.i+1) + 'º', texto:s.x.absurdo, extra:(s.x.serio ? 'Parágrafo único. ' + s.x.serio : '') + (s.x.nome ? '\n— proposto por ' + s.x.nome : '')};
+  else if(s.t === 'previsao') t = {tipo:'texto', titulo:'Previsões 2027' + (s.x.nome ? ' · ' + s.x.nome : ''), texto:'🧠 Inteligência Real: ' + s.x.real, extra:'🤖 Inteligência Alucinatória: ' + s.x.aluc};
+  else if(s.t === 'titulo') t = {tipo:'texto', titulo:s.h, texto:s.sub || ''};
+  const k = JSON.stringify(t);
+  if(k === ultimaTela) return; ultimaTela = k;
+  post('/memelhao-controle', {k:K, acao:'tela', tela:t || {}});
+}
 let cur = 0, timer = null, paused = false, poll = null, countdown = null;
 const stage = document.getElementById('stage'), prog = document.getElementById('prog');
 
 async function post(path, body){ try{ const r = await fetch(API + path, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)}); return await r.json(); }catch(e){ return {ok:false}; } }
+let liveUpd = null;
+async function getLive(){ try{ const r = await fetch(API + '/memelhao-contagem?t=' + Date.now(), {cache:'no-store'}); const j = await r.json(); if(j && j.perguntas) resultado = Object.assign({}, resultado || {}, {perguntas: j.perguntas}); }catch(e){} return resultado; }
+document.addEventListener('visibilitychange', () => { if(!document.hidden && liveUpd && S[cur] && S[cur].t === 'pergunta') liveUpd(); });
 async function getRes(){ try{ const r = await fetch(API + '/memelhao-resultado?k=' + encodeURIComponent(K), {cache:'no-store'}); resultado = await r.json(); }catch(e){} return resultado; }
 
 function setProg(ms){ prog.style.transition='none'; prog.style.width='0'; if(ms){ void prog.offsetWidth; prog.style.transition='width '+ms+'ms linear'; prog.style.width='100%'; } }
@@ -158,16 +218,39 @@ function painelHtml(p, idx, extra){
     + '<div class="pq"><small>PERGUNTA ' + (idx+1) + ' DE ' + D.perguntas.length + '</small><b>' + esc(p.pergunta || D.titulo) + '</b></div>'
     + '<div class="opc">' + p.alts.map((a,j) => '<div class="op' + (small?' small':'') + '" data-i="' + j + '"><span class="l">' + L[j] + '</span><span>' + esc(a || ('Alternativa ' + L[j])) + '</span></div>').join('') + '</div>'
     + (p.valendo ? '<div class="valtxt">' + esc(p.valendo) + '</div>' : '<div class="valtxt"></div>')
-    + '<div class="caixas"><div class="cx"><div class="v" id="tm">' + (extra && extra.tempo != null ? extra.tempo : D.segPergunta) + '</div><div class="t">tempo</div></div>'
-    + '<div class="cx"><div class="v" id="vt">' + (extra && extra.votos != null ? extra.votos : 0) + '</div><div class="t">votos</div></div>'
-    + '<div class="cx"><div class="v">' + esc(premio(p.valendo)) + '</div><div class="t">veroniquetes</div></div></div></div>';
+    + '<div class="caixas"><div class="cx"><div class="v" id="tm">' + (extra && extra.tempo != null ? extra.tempo : D.segPergunta) + '</div><div class="t">o tempo</div></div>'
+    + '<div class="cx" id="cxU" title="tecla U"><div class="v ico">🎓</div><div class="t">ajuda dos universitários</div></div>'
+    + '<div class="cx" id="cxI" title="tecla I"><div class="v ico">🏛️</div><div class="t">ajuda do IPPUC</div></div></div></div>';
 }
 function palcoHtml(p, qr){
   let inner;
   if(isEscolha(p)) inner = '<div class="grade">' + p.opcoes.slice(0,4).map((m,j) => '<div class="g"><div style="position:relative;display:inline-block"><img src="' + thumb(m.id) + '"><span class="l">' + L[j] + '</span></div></div>').join('') + '</div>';
   else if(p.arquivo_id) inner = '<img class="meme" src="' + thumb(p.arquivo_id) + '">';
   else inner = '<h2 class="gold center">' + esc(p.pergunta) + '</h2>';
-  return '<div class="palco">' + inner + (qr ? '<div class="qrc"><div class="qrbox">' + QRSVG + '</div><span>Vote pelo celular<br><span style="color:#ffe27a">' + esc(VOTE_URL.replace(/^https?:\/\//, '').replace(/\/$/, '')) + '</span></span></div>' : '') + '</div>';
+  return '<div class="palco">' + inner + (qr ? '<div class="qrc"><div class="qrbox">' + QRSVG + '</div><span>Vote pelo celular<br><span style="color:#ffe27a">' + esc(VOTE_URL.replace(/^https?:\/\//, '').replace(/\/$/, '')) + '</span><br><b id="vt">0</b> votos</span></div>' : '') + '</div>';
+}
+const PARECERES = ['Após análise criteriosa, a equipe técnica conclui que todas as alternativas são compatíveis com o Plano Diretor, desde que não sejam.',
+ 'Processo encaminhado para manifestação da área competente. Previsão de resposta: 2031.',
+ 'A alternativa correta depende do zoneamento. Consulte a Lei 15.511/2019, a revisão, a revisão da revisão e o grupo do WhatsApp.',
+ 'Recomenda-se audiência pública para escutar a população. Até lá, vote na que tiver mais cara de café da manhã.'];
+let ajudaAberta = '';
+async function ajuda(tipo){
+  const s = S[cur]; if(!s || s.t !== 'pergunta') return;
+  const palco = stage.querySelector('.palco'); if(!palco) return;
+  const velho = palco.querySelector('.ovl'); if(velho) velho.remove();
+  if(ajudaAberta === tipo){ ajudaAberta = ''; return; }
+  ajudaAberta = tipo;
+  const box = document.getElementById(tipo === 'U' ? 'cxU' : 'cxI'); if(box) box.classList.add('usada');
+  const p = s.p, ov = document.createElement('div'); ov.className = 'ovl';
+  if(tipo === 'U'){
+    await getLive(); const c = counts(p.numero), tot = c.total || 0;
+    ov.innerHTML = '<h3>🎓 Os universitários acham que…</h3>' + L.map((x,j) => { const n = c.counts[x] || 0, pc = tot ? Math.round(100*n/tot) : 0; return '<div class="ub"><span class="l">' + x + '</span><div class="tr"><div data-w="' + pc + '"></div></div><span class="n">' + pc + '%</span></div>'; }).join('') + '<p class="sub" style="margin:0">parcial com ' + tot + (tot === 1 ? ' voto' : ' votos') + ' · tecla U fecha</p>';
+    palco.appendChild(ov); setTimeout(() => ov.querySelectorAll('.tr div').forEach(d => d.style.width = d.dataset.w + '%'), 60);
+  } else {
+    const txt = p.ajudaIppuc || PARECERES[s.i % PARECERES.length];
+    ov.innerHTML = '<h3>🏛️ Parecer técnico IPPUC nº ' + (100 + s.i*37) + '/2026</h3><p class="parecer">' + esc(txt) + '</p><span class="carimbo">EM ANÁLISE</span><p class="sub" style="margin:0">tecla I fecha</p>';
+    palco.appendChild(ov);
+  }
 }
 function altsHtml(p){
   const small = p.alts.some(a => String(a).length > 60);
@@ -177,8 +260,9 @@ function altsHtml(p){
 function counts(n){ const r = resultado && resultado.perguntas ? resultado.perguntas.find(x => Number(x.numero) === Number(n)) : null; return r || {counts:{A:0,B:0,C:0,D:0}, total:0}; }
 
 function render(){
-  clearTimeout(timer); clearInterval(poll); clearInterval(countdown); setProg(0);
+  clearTimeout(timer); clearInterval(poll); clearInterval(countdown); setProg(0); liveUpd = null;
   const s = S[cur];
+  if(D){ musicaPara(s); telaPara(s); }
   if(s.t === 'loading'){
     stage.innerHTML = '<div class="center"><p style="font-family:Arial;letter-spacing:.3em;color:#8ecae6;font-size:2.2vh">MEMESPECTIVA 2026</p><img class="logo" src="assets/logo.png" alt="' + esc(D ? D.titulo : 'Show do Memelhão') + '" style="max-height:34vh;margin:2vh auto"><p class="sub" id="ld">' + (D ? 'Carregando mídias…' : 'Digite a chave do apresentador') + '</p>'
       + (D ? '<div style="display:flex;justify-content:center;margin-top:3vh"><div class="qrbox">' + QRSVG + '</div></div><p class="sub">Celulares: ' + esc(VOTE_URL) + '</p><p class="sub">Tudo pronto? <b>F</b> = tela cheia · <b>→</b> = começar</p>'
@@ -196,20 +280,35 @@ function render(){
   }
   if(s.t === 'titulo'){ stage.innerHTML = '<div class="center"><img class="logo" src="assets/logo.png" alt="" style="max-height:30vh;margin:0 auto 3vh"><h1 class="gold" style="font-style:italic">' + esc(s.h) + '</h1><p class="sub">' + esc(s.sub) + '</p></div>'; return; }
   if(s.t === 'retro'){
-    stage.innerHTML = '<div class="retro"><span class="badge">#' + (s.i+1) + '</span><img src="' + thumb(s.m.id) + '">' + (s.m.legenda ? '<p class="leg">“' + esc(s.m.legenda) + '”</p>' : '') + '</div>';
+    stage.innerHTML = '<div class="retro" style="--seg:' + (D.segRetro + 1) + 's"><span class="badge">#' + (s.i+1) + '</span><img src="' + thumb(s.m.id) + '">' + (s.m.legenda ? '<p class="leg">“' + esc(s.m.legenda) + '”</p>' : '') + '</div>';
     if(!paused){ const ms = D.segRetro*1000; setProg(ms); timer = setTimeout(next, ms); }
     return;
   }
   if(s.t === 'pergunta'){
     const p = s.p;
     stage.innerHTML = '<div class="sm">' + painelHtml(p, s.i) + palcoHtml(p, true) + '</div>';
-    post('/memelhao-controle', {k:K, acao:'abrir', pergunta:p.numero, texto:p.pergunta, tipo:p.tipo, alts:p.alts, imgs: isEscolha(p) ? p.opcoes.slice(0,4).map(m => m.id) : [], titulo:D.titulo});
+    post('/memelhao-controle', {k:K, acao:'abrir', pergunta:p.numero, texto:p.pergunta, tipo:p.tipo, alts:p.alts, imgs: isEscolha(p) ? p.opcoes.slice(0,4).map(m => m.id) : [], img: !isEscolha(p) && p.arquivo_id ? p.arquivo_id : '', titulo:D.titulo}); ultimaTela = '';
+    ajudaAberta = ''; document.getElementById('cxU').onclick = () => ajuda('U'); document.getElementById('cxI').onclick = () => ajuda('I');
     let t = D.segPergunta; const tm = document.getElementById('tm');
     countdown = setInterval(() => { t--; tm.textContent = t > 0 ? t : '⏱'; if(t <= 0) clearInterval(countdown); }, 1000);
-    const upd = async () => { await getRes(); const c = counts(p.numero); const el = document.getElementById('vt'); if(el) el.textContent = c.total; };
-    upd(); poll = setInterval(upd, 4000);
+    const upd = async () => { await getLive(); const c = counts(p.numero); const el = document.getElementById('vt'); if(el) el.textContent = c.total; };
+    liveUpd = upd; upd(); poll = setInterval(upd, 5000);
     return;
   }
+  if(s.t === 'artigo'){
+    const x = s.x;
+    stage.innerHTML = '<div class="doc"><div class="cab"><img class="logo" src="assets/logo.png" alt=""><h2>Lei Complementar do Happy Hour nº 1/2026</h2></div>'
+      + '<div class="folha"><b>Art. ' + (s.i+1) + 'º</b> ' + esc(x.absurdo) + (x.serio ? '<p class="par"><b>Parágrafo único.</b> ' + esc(x.serio) + '</p>' : '') + (x.nome ? '<p class="ass">Proposto por ' + esc(x.nome) + '</p>' : '') + '</div></div>';
+    return;
+  }
+  if(s.t === 'previsao'){
+    const x = s.x;
+    stage.innerHTML = '<div class="doc"><div class="cab"><img class="logo" src="assets/logo.png" alt=""><h2>Previsões 2027</h2></div>'
+      + '<div class="duas"><div class="pv real"><h3>🧠 Inteligência Real</h3>' + esc(x.real || '—') + '</div><div class="pv aluc"><h3>🤖 Inteligência Alucinatória</h3>' + esc(x.aluc || '—') + '</div></div>'
+      + (x.nome ? '<p class="quem">Previsões de ' + esc(x.nome) + '</p>' : '') + '</div>';
+    return;
+  }
+  if(s.t === 'final'){ stage.innerHTML = mediaHtml(media.final, 'Vídeo final'); const v = stage.querySelector('video'); if(v){ v.onended = () => next(); v.play().catch(()=>{}); } return; }
   if(s.t === 'apuracao'){
     post('/memelhao-controle', {k:K, acao:'fechar', pergunta:0, fim:true});
     getRes();
@@ -223,7 +322,7 @@ function render(){
     const bars = '<div class="res" style="max-width:none">' + '<h2 class="gold" style="font-style:italic;text-transform:uppercase">Resultado</h2><p class="sub" style="margin:0 0 1vh">' + tot + (tot === 1 ? ' voto' : ' votos') + '</p>'
       + L.map((x,j) => { const n = c.counts[x] || 0, pc = tot ? Math.round(100*n/tot) : 0; const lab = isEscolha(p) && p.opcoes[j] ? '<img class="thumb" src="' + thumb(p.opcoes[j].id) + '">' : '<span class="l">' + x + '</span>'; return '<div class="bar' + (n === max && n > 0 ? ' win' : '') + '" style="grid-template-columns:' + (isEscolha(p) ? '9vh' : '6vh') + ' 1fr 12vh">' + lab + '<div class="track"><div class="fill" data-w="' + pc + '"></div><span class="txt">' + x + ' · ' + esc(p.alts[j]) + '</span></div><span class="n">' + pc + '%</span></div>'; }).join('')
       + (p.comentario ? '<p class="coment">' + esc(p.comentario) + '</p>' : '') + '</div>';
-    stage.innerHTML = '<div class="sm">' + painelHtml(p, s.i, {tempo:'⏱', votos:tot}) + '<div class="palco" style="flex-direction:column">' + bars + '</div></div>';
+    stage.innerHTML = '<div class="sm">' + painelHtml(p, s.i, {tempo:'⏱'}) + '<div class="palco" style="flex-direction:column">' + bars + '</div></div>';
     stage.querySelectorAll('.op').forEach(o => { const j = Number(o.dataset.i); if((c.counts[L[j]]||0) === max && max > 0) o.classList.add('win'); });
     requestAnimationFrame(() => setTimeout(() => stage.querySelectorAll('.fill').forEach(f => f.style.width = f.dataset.w + '%'), 50));
     return;
@@ -256,7 +355,9 @@ function prev(){ if(cur > 0){ leave(); cur--; render(); } }
 document.addEventListener('keydown', e => {
   if(e.key === 'ArrowRight' || e.key === 'PageDown') next();
   else if(e.key === 'ArrowLeft' || e.key === 'PageUp') prev();
-  else if(e.key === ' '){ paused = !paused; if(S[cur].t === 'retro') render(); e.preventDefault(); }
+  else if(e.key === ' '){ paused = !paused; if(musica){ if(paused) musica.pause(); else if(S[cur].musica) musica.play().catch(()=>{}); } if(S[cur].t === 'retro') render(); e.preventDefault(); }
+  else if(e.key === 'u' || e.key === 'U') ajuda('U');
+  else if(e.key === 'i' || e.key === 'I') ajuda('I');
   else if(e.key === 'f' || e.key === 'F'){ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
 });
 async function start(k){
@@ -269,9 +370,9 @@ async function start(k){
   }catch(e){ if(err) err.textContent = 'Não consegui falar com o n8n: ' + e; return; }
   buildSlides(); cur = 0; render();
   D.retro.concat(D.perguntas.filter(p => p.arquivo_id).map(p => ({id:p.arquivo_id})), ...D.perguntas.map(p => p.opcoes || [])).forEach(m => { const i = new Image(); i.src = thumb(m.id); });
-  await Promise.all([loadMedia('abertura', CFG.VIDEO_ABERTURA, D.videoAbertura), loadMedia('apuracao', CFG.MIDIA_APURACAO, D.midiaApuracao), ...D.perguntas.filter(p => p.vinheta).map(p => { const v = p.vinheta; const remoto = /drive\.google|youtu|^[-\w]{25,}$/.test(v); return loadMedia('vinheta' + p.numero, remoto ? '' : (/^https?:/.test(v) || v.includes('/') ? v : 'assets/' + v), remoto ? v : ''); })]);
+  await Promise.all([loadMedia('abertura', CFG.VIDEO_ABERTURA, D.videoAbertura), loadMedia('apuracao', CFG.MIDIA_APURACAO, D.midiaApuracao), loadMedia('musica', CFG.MUSICA_RETRO, D.musicaRetro), loadMedia('final', CFG.VIDEO_FINAL, D.videoFinal), ...D.perguntas.filter(p => p.vinheta).map(p => { const v = p.vinheta; const remoto = /drive\.google|youtu|^[-\w]{25,}$/.test(v); return loadMedia('vinheta' + p.numero, remoto ? '' : (/^https?:/.test(v) || v.includes('/') ? v : 'assets/' + v), remoto ? v : ''); })]);
   const st = k => !media[k] ? 'não configurado' : media[k].kind === 'erro' ? 'ERRO (' + media[k].msg + ')' : 'ok, ' + media[k].src;
-  const el = document.getElementById('ld'); if(el) el.innerHTML = 'Abertura: ' + esc(st('abertura')) + '<br>Apuração: ' + esc(st('apuracao')) + '<br>Vinhetas: ' + D.perguntas.filter(p => p.vinheta).map(p => p.numero + ' ' + (media['vinheta' + p.numero] && media['vinheta' + p.numero].kind !== 'erro' ? 'ok' : 'FALTA ' + esc(p.vinheta))).join(' · ') + '<br>' + D.retro.length + ' memes na Memespectiva · ' + D.perguntas.length + ' perguntas';
+  const el = document.getElementById('ld'); if(el) el.innerHTML = 'Abertura: ' + esc(st('abertura')) + '<br>Apuração: ' + esc(st('apuracao')) + '<br>Música da Memespectiva: ' + esc(st('musica')) + ' · Vídeo final: ' + esc(st('final')) + '<br>Vinhetas: ' + D.perguntas.filter(p => p.vinheta).map(p => p.numero + ' ' + (media['vinheta' + p.numero] && media['vinheta' + p.numero].kind !== 'erro' ? 'ok' : 'FALTA ' + esc(p.vinheta))).join(' · ') + '<br>' + D.retro.length + ' memes na Memespectiva · ' + D.perguntas.length + ' perguntas';
   post('/memelhao-controle', {k:K, acao:'reset', titulo:D.titulo});
 }
 buildSlides(); render();
