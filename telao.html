@@ -4,8 +4,45 @@
 <script src="assets/qrcode.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;overflow:hidden;background:radial-gradient(ellipse at center,#0b2a7a 0%,#06134a 60%,#020824 100%);color:#fff;font-family:"Arial Black",Arial,sans-serif}
+html,body{height:100%;overflow:hidden;color:#fff;font-family:"Arial Black",Arial,sans-serif;background:transparent}
+html{background:#04103f}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+ repeating-linear-gradient(112deg,rgba(255,255,255,.045) 0 1.2vw,transparent 1.2vw 6vw),
+ radial-gradient(ellipse at 72% 38%,#3a7bff 0%,#1747c4 28%,#0a2a86 55%,#04103f 100%)}
+.logo{display:block;max-width:100%;filter:drop-shadow(0 .6vh .8vh #000a)}
+.sm{position:absolute;inset:0;display:grid;grid-template-columns:44vw 1fr}
+.painel{position:relative;display:flex;flex-direction:column;gap:1.4vh;padding:2vh 2.2vw 2.4vh;background:
+ repeating-linear-gradient(112deg,rgba(255,255,255,.06) 0 .8vw,transparent .8vw 4vw),linear-gradient(180deg,#2457d6 0%,#163fae 45%,#0c2a82 100%);
+ border-right:.5vh solid #ffd54a;box-shadow:1vw 0 3vw #000a}
+.painel .logo{max-height:17vh;margin:0 auto}
+.pq{background:linear-gradient(180deg,#e8412f 0%,#b5121b 55%,#8e0c14 100%);border:.35vh solid #ffe9a8;border-radius:1.6vh;padding:1.3vh 1.4vw;box-shadow:0 .5vh 1vh #0008,inset 0 .4vh .6vh #ffffff40}
+.pq small{display:block;font-size:1.7vh;letter-spacing:.12em;color:#ffe27a;font-style:italic}
+.pq b{display:block;font-size:2.9vh;line-height:1.15;font-style:italic;text-transform:uppercase;text-shadow:.2vh .2vh 0 #5a0006}
+.opc{display:flex;flex-direction:column;gap:1.2vh}
+.op{display:flex;align-items:center;gap:1vw;min-height:7.6vh;padding:.8vh 1.2vw .8vh .7vw;border-radius:4vh;border:.3vh solid #ffe9a8;
+ background:linear-gradient(180deg,#e8412f 0%,#b5121b 55%,#8e0c14 100%);box-shadow:0 .5vh 1vh #0008,inset 0 .4vh .6vh #ffffff40;
+ font-size:2.4vh;line-height:1.12;font-style:italic;text-transform:uppercase;text-shadow:.2vh .2vh 0 #5a0006}
+.op.small{font-size:1.9vh}
+.op .l{flex:none;width:5.6vh;height:5.6vh;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#dfe6ff 60%,#9fb2e8);color:#1747c4;
+ border:.3vh solid #0c2a82;display:flex;align-items:center;justify-content:center;font-size:3vh;font-style:normal;text-shadow:none}
+.op.win{background:linear-gradient(180deg,#ffe98a,#ffc61a 60%,#d99a00);color:#3a1a00;text-shadow:none}
+.valtxt{margin-top:auto;text-align:center;color:#ffe27a;font-style:italic;font-size:2.2vh;text-transform:uppercase;text-shadow:.2vh .2vh 0 #0008}
+.caixas{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2vw}
+.cx{text-align:center}
+.cx .v{background:linear-gradient(180deg,#fff6a8,#ffd400 70%,#e0ac00);color:#b5121b;border:.3vh solid #7a4b00;border-radius:.6vh;font-size:4vh;line-height:6vh;
+ box-shadow:0 .4vh .8vh #0008;white-space:nowrap;overflow:hidden}
+.cx .t{margin-top:.6vh;font-size:1.8vh;font-style:italic;text-transform:uppercase;text-shadow:.2vh .2vh 0 #0008}
+.palco{position:relative;display:flex;align-items:center;justify-content:center;padding:4vh 3vw}
+.palco .meme{max-width:100%;max-height:84vh;object-fit:contain;border:.6vh solid #ffd54a;border-radius:1.2vh;box-shadow:0 2vh 5vh #000c;background:#000}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:2.4vh 2vw;width:100%;height:100%}
+.grade .g{position:relative;display:flex;align-items:center;justify-content:center;min-height:0}
+.grade img{max-width:100%;max-height:40vh;object-fit:contain;border:.5vh solid #ffd54a;border-radius:1vh;box-shadow:0 1.4vh 3vh #000c;background:#000}
+.grade .l,.mini .l{position:absolute;top:-1.6vh;left:-1vw;width:6vh;height:6vh;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#dfe6ff 60%,#9fb2e8);color:#1747c4;border:.35vh solid #0c2a82;display:flex;align-items:center;justify-content:center;font-size:3.2vh;box-shadow:0 .4vh .8vh #0008}
+.qrc{position:absolute;right:1.6vw;bottom:2vh;display:flex;align-items:center;gap:.8vw;background:#04103fcc;border:.3vh solid #ffd54a;border-radius:1.2vh;padding:.8vh .8vw;font:bold 1.7vh Arial,sans-serif;color:#fff}
+.qrc .qrbox{width:13vh;height:13vh;padding:.6vh}
+.qrc span{max-width:12vw;line-height:1.3}
 #stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:3vh 4vw}
+.bar .thumb{width:9vh;height:7vh;object-fit:cover;border-radius:.6vh;border:.3vh solid #ffd54a}
 .gold{color:#ffcc33;text-shadow:0 0 18px #ffcc3366}
 .center{text-align:center}
 h1{font-size:10vh;line-height:1.05}
@@ -46,7 +83,7 @@ h2{font-size:6vh}
 .card h3{font-size:2.6vh;color:#ffcc33;margin-bottom:1.4vh}
 .card img{max-height:22vh;max-width:100%;border-radius:6px}
 .card p{font-family:Arial,sans-serif;font-size:2.4vh;margin-top:1vh}
-#hint{position:fixed;right:1.5vw;bottom:1.2vh;font:1.5vh Arial,sans-serif;color:#ffffff55}
+#hint{position:fixed;right:1.5vw;top:.6vh;font:1.5vh Arial,sans-serif;color:#ffffff55}
 #prog{position:fixed;left:0;bottom:0;height:5px;background:#ffcc33;width:0}
 .key{margin-top:3vh;display:flex;gap:1vw;justify-content:center}.key input{font-size:2.6vh;padding:1vh 1vw;border-radius:8px;border:2px solid #ffcc33;background:#06134a;color:#fff;width:22vw}.key button{font-size:2.6vh;padding:1vh 2vw;border-radius:8px;border:0;background:#ffcc33;color:#06134a;cursor:pointer}
 .qrbox{background:#fff;padding:1vh;border-radius:8px;width:20vh;height:20vh}.qrbox svg{width:100%;height:100%}
@@ -113,6 +150,25 @@ function mediaHtml(m, label){
   return '<div class="center"><h2 class="gold">' + esc(label) + '</h2><p class="err">Não consegui carregar a mídia: ' + esc(m.msg) + '</p></div>';
 }
 
+function premio(v){ v = String(v||''); const m = v.match(/(\d[\d.,]*)\s*(milh(?:ão|ões)|mil)?/i); return m ? (m[1] + (m[2] ? ' ' + m[2] : '')).toUpperCase() : '—'; }
+function isEscolha(p){ return p.tipo === 'escolha_meme' && p.opcoes && p.opcoes.length; }
+function painelHtml(p, idx, extra){
+  const small = p.alts.some(a => String(a).length > 48);
+  return '<div class="painel"><img class="logo" src="assets/logo.png" alt="">'
+    + '<div class="pq"><small>PERGUNTA ' + (idx+1) + ' DE ' + D.perguntas.length + '</small><b>' + esc(p.pergunta || D.titulo) + '</b></div>'
+    + '<div class="opc">' + p.alts.map((a,j) => '<div class="op' + (small?' small':'') + '" data-i="' + j + '"><span class="l">' + L[j] + '</span><span>' + esc(a || ('Alternativa ' + L[j])) + '</span></div>').join('') + '</div>'
+    + (p.valendo ? '<div class="valtxt">' + esc(p.valendo) + '</div>' : '<div class="valtxt"></div>')
+    + '<div class="caixas"><div class="cx"><div class="v" id="tm">' + (extra && extra.tempo != null ? extra.tempo : D.segPergunta) + '</div><div class="t">tempo</div></div>'
+    + '<div class="cx"><div class="v" id="vt">' + (extra && extra.votos != null ? extra.votos : 0) + '</div><div class="t">votos</div></div>'
+    + '<div class="cx"><div class="v">' + esc(premio(p.valendo)) + '</div><div class="t">veroniquetes</div></div></div></div>';
+}
+function palcoHtml(p, qr){
+  let inner;
+  if(isEscolha(p)) inner = '<div class="grade">' + p.opcoes.slice(0,4).map((m,j) => '<div class="g"><div style="position:relative;display:inline-block"><img src="' + thumb(m.id) + '"><span class="l">' + L[j] + '</span></div></div>').join('') + '</div>';
+  else if(p.arquivo_id) inner = '<img class="meme" src="' + thumb(p.arquivo_id) + '">';
+  else inner = '<h2 class="gold center">' + esc(p.pergunta) + '</h2>';
+  return '<div class="palco">' + inner + (qr ? '<div class="qrc"><div class="qrbox">' + QRSVG + '</div><span>Vote pelo celular<br><span style="color:#ffe27a">' + esc(VOTE_URL.replace(/^https?:\/\//, '').replace(/\/$/, '')) + '</span></span></div>' : '') + '</div>';
+}
 function altsHtml(p){
   const small = p.alts.some(a => String(a).length > 60);
   return '<div class="alts">' + p.alts.map((a,j) => '<div class="alt' + (small?' small':'') + '"><span class="l">' + L[j] + '</span><span>' + esc(a) + '</span></div>').join('') + '</div>';
@@ -124,7 +180,7 @@ function render(){
   clearTimeout(timer); clearInterval(poll); clearInterval(countdown); setProg(0);
   const s = S[cur];
   if(s.t === 'loading'){
-    stage.innerHTML = '<div class="center"><p style="font-family:Arial;letter-spacing:.3em;color:#8ecae6;font-size:2.2vh">MEMESPECTIVA 2026</p><h1 class="gold">' + esc(D ? D.titulo : 'Show do Memelhão') + '</h1><p class="sub" id="ld">' + (D ? 'Carregando mídias…' : 'Digite a chave do apresentador') + '</p>'
+    stage.innerHTML = '<div class="center"><p style="font-family:Arial;letter-spacing:.3em;color:#8ecae6;font-size:2.2vh">MEMESPECTIVA 2026</p><img class="logo" src="assets/logo.png" alt="' + esc(D ? D.titulo : 'Show do Memelhão') + '" style="max-height:34vh;margin:2vh auto"><p class="sub" id="ld">' + (D ? 'Carregando mídias…' : 'Digite a chave do apresentador') + '</p>'
       + (D ? '<div style="display:flex;justify-content:center;margin-top:3vh"><div class="qrbox">' + QRSVG + '</div></div><p class="sub">Celulares: ' + esc(VOTE_URL) + '</p><p class="sub">Tudo pronto? <b>F</b> = tela cheia · <b>→</b> = começar</p>'
            : '<div class="key"><input id="kin" type="password" placeholder="chave" autofocus><button id="kbt">Entrar</button></div><p class="err" id="kerr"></p>') + '</div>';
     if(!D){ const go = () => start(document.getElementById('kin').value.trim()); document.getElementById('kbt').onclick = go; document.getElementById('kin').onkeydown = e => { e.stopPropagation(); if(e.key === 'Enter') go(); }; }
@@ -133,12 +189,12 @@ function render(){
   if(s.t === 'abertura'){ stage.innerHTML = mediaHtml(media.abertura, D.titulo); const v = stage.querySelector('video'); if(v){ v.onended = () => next(); v.play().catch(()=>{}); } return; }
   if(s.t === 'vinheta'){
     const v = media['vinheta' + s.p.numero];
-    if(!v || v.kind !== 'video' && v.kind !== 'img'){ stage.innerHTML = '<div class="center"><p class="sub">' + esc(s.p.valendo || '') + '</p><h1 class="gold">Posso perguntar?</h1>' + (v && v.kind === 'erro' ? '<p class="err">vinheta ' + esc(s.p.vinheta) + ' não encontrada</p>' : '') + '</div>'; return; }
+    if(!v || v.kind !== 'video' && v.kind !== 'img'){ stage.innerHTML = '<div class="center"><p class="sub">' + esc(s.p.valendo || '') + '</p><img class="logo" src="assets/logo.png" alt="" style="max-height:30vh;margin:0 auto 2vh"><h1 class="gold" style="font-style:italic">Posso perguntar?</h1>' + (v && v.kind === 'erro' ? '<p class="err">vinheta ' + esc(s.p.vinheta) + ' não encontrada</p>' : '') + '</div>'; return; }
     stage.innerHTML = mediaHtml(v, 'Posso perguntar?');
     const el = stage.querySelector('video'); if(el){ el.currentTime = 0; el.onended = () => next(); el.play().catch(()=>{}); }
     return;
   }
-  if(s.t === 'titulo'){ stage.innerHTML = '<div class="center"><h1 class="gold">' + esc(s.h) + '</h1><p class="sub">' + esc(s.sub) + '</p></div>'; return; }
+  if(s.t === 'titulo'){ stage.innerHTML = '<div class="center"><img class="logo" src="assets/logo.png" alt="" style="max-height:30vh;margin:0 auto 3vh"><h1 class="gold" style="font-style:italic">' + esc(s.h) + '</h1><p class="sub">' + esc(s.sub) + '</p></div>'; return; }
   if(s.t === 'retro'){
     stage.innerHTML = '<div class="retro"><span class="badge">#' + (s.i+1) + '</span><img src="' + thumb(s.m.id) + '">' + (s.m.legenda ? '<p class="leg">“' + esc(s.m.legenda) + '”</p>' : '') + '</div>';
     if(!paused){ const ms = D.segRetro*1000; setProg(ms); timer = setTimeout(next, ms); }
@@ -146,13 +202,11 @@ function render(){
   }
   if(s.t === 'pergunta'){
     const p = s.p;
-    const vis = p.tipo === 'meme' && p.arquivo_id ? '<img src="' + thumb(p.arquivo_id) + '">' : '<div class="ptxt gold">' + esc(p.pergunta) + '</div>';
-    stage.innerHTML = '<div class="q"><div class="head"><span class="num">PERGUNTA ' + (s.i+1) + ' DE ' + D.perguntas.length + ' · ' + esc(p.tipo === 'meme' ? p.pergunta : D.titulo) + '</span>' + (p.valendo ? '<span class="valendo">' + esc(p.valendo) + '</span>' : '') + '<span class="timer" id="tm">' + D.segPergunta + '</span></div>'
-      + '<div class="vis">' + vis + '<div class="qr"><div class="qrbox">' + QRSVG + '</div><span>' + esc(VOTE_URL.replace(/^https?:\/\//, '')) + '</span><span class="votos" id="vt">0 votos</span></div></div>' + altsHtml(p) + '</div>';
-    post('/memelhao-controle', {k:K, acao:'abrir', pergunta:p.numero, texto:p.pergunta, tipo:p.tipo, alts:p.alts, titulo:D.titulo});
+    stage.innerHTML = '<div class="sm">' + painelHtml(p, s.i) + palcoHtml(p, true) + '</div>';
+    post('/memelhao-controle', {k:K, acao:'abrir', pergunta:p.numero, texto:p.pergunta, tipo:p.tipo, alts:p.alts, imgs: isEscolha(p) ? p.opcoes.slice(0,4).map(m => m.id) : [], titulo:D.titulo});
     let t = D.segPergunta; const tm = document.getElementById('tm');
     countdown = setInterval(() => { t--; tm.textContent = t > 0 ? t : '⏱'; if(t <= 0) clearInterval(countdown); }, 1000);
-    const upd = async () => { await getRes(); const c = counts(p.numero); const el = document.getElementById('vt'); if(el) el.textContent = c.total + (c.total === 1 ? ' voto' : ' votos'); };
+    const upd = async () => { await getRes(); const c = counts(p.numero); const el = document.getElementById('vt'); if(el) el.textContent = c.total; };
     upd(); poll = setInterval(upd, 4000);
     return;
   }
@@ -166,10 +220,11 @@ function render(){
   if(s.t === 'resultado'){
     const p = s.p, c = counts(p.numero), tot = c.total || 0;
     const max = Math.max(...L.map(x => c.counts[x] || 0));
-    const head = p.tipo === 'meme' && p.arquivo_id ? '<img src="' + thumb(p.arquivo_id) + '" style="max-height:20vh;border-radius:6px;margin-bottom:1vh">' : '';
-    stage.innerHTML = '<div class="res">' + '<h2 class="gold">Resultado · pergunta ' + (s.i+1) + '</h2>' + head + '<p class="sub" style="margin:0 0 1vh">' + esc(p.pergunta) + ' · ' + tot + ' votos</p>'
-      + L.map((x,j) => { const n = c.counts[x] || 0, pc = tot ? Math.round(100*n/tot) : 0; return '<div class="bar' + (n === max && n > 0 ? ' win' : '') + '"><span class="l">' + x + '</span><div class="track"><div class="fill" data-w="' + pc + '"></div><span class="txt">' + esc(p.alts[j]) + '</span></div><span class="n">' + pc + '%</span></div>'; }).join('')
+    const bars = '<div class="res" style="max-width:none">' + '<h2 class="gold" style="font-style:italic;text-transform:uppercase">Resultado</h2><p class="sub" style="margin:0 0 1vh">' + tot + (tot === 1 ? ' voto' : ' votos') + '</p>'
+      + L.map((x,j) => { const n = c.counts[x] || 0, pc = tot ? Math.round(100*n/tot) : 0; const lab = isEscolha(p) && p.opcoes[j] ? '<img class="thumb" src="' + thumb(p.opcoes[j].id) + '">' : '<span class="l">' + x + '</span>'; return '<div class="bar' + (n === max && n > 0 ? ' win' : '') + '" style="grid-template-columns:' + (isEscolha(p) ? '9vh' : '6vh') + ' 1fr 12vh">' + lab + '<div class="track"><div class="fill" data-w="' + pc + '"></div><span class="txt">' + x + ' · ' + esc(p.alts[j]) + '</span></div><span class="n">' + pc + '%</span></div>'; }).join('')
       + (p.comentario ? '<p class="coment">' + esc(p.comentario) + '</p>' : '') + '</div>';
+    stage.innerHTML = '<div class="sm">' + painelHtml(p, s.i, {tempo:'⏱', votos:tot}) + '<div class="palco" style="flex-direction:column">' + bars + '</div></div>';
+    stage.querySelectorAll('.op').forEach(o => { const j = Number(o.dataset.i); if((c.counts[L[j]]||0) === max && max > 0) o.classList.add('win'); });
     requestAnimationFrame(() => setTimeout(() => stage.querySelectorAll('.fill').forEach(f => f.style.width = f.dataset.w + '%'), 50));
     return;
   }
@@ -181,6 +236,7 @@ function render(){
     const cards = [];
     if(conc) cards.push('<div class="card"><h3>🏆 Meme mais concordado</h3><img src="' + thumb(conc.p.arquivo_id) + '"><p>nota média ' + conc.mean.toFixed(1) + ' de 4</p></div>');
     if(pol) cards.push('<div class="card"><h3>🔥 Meme mais polêmico</h3><img src="' + thumb(pol.p.arquivo_id) + '"><p>o setor rachou ao meio</p></div>');
+    D.perguntas.filter(isEscolha).forEach(p => { const c = counts(p.numero); let best = -1, bi = 0; L.forEach((x,j) => { if((c.counts[x]||0) > best){ best = c.counts[x]||0; bi = j; } }); if(best > 0 && p.opcoes[bi]) cards.unshift('<div class="card"><h3>👑 Meme do ano</h3><img src="' + thumb(p.opcoes[bi].id) + '"><p>' + best + (best === 1 ? ' voto' : ' votos') + '</p></div>'); });
     D.perguntas.filter(p => p.tipo === 'previsao').forEach(p => cards.push('<div class="card"><h3>🔮 Previsão eleita para 2027</h3><p>' + esc(win(p)) + '</p></div>'));
     D.perguntas.filter(p => p.tipo === 'artigo').forEach(p => cards.push('<div class="card"><h3>⚖️ Artigo sancionado</h3><p>' + esc(win(p)) + '</p></div>'));
     stage.innerHTML = '<div style="width:100%"><h1 class="gold center" style="font-size:7vh;margin-bottom:3vh">Os grandes vencedores</h1><div class="podio">' + (cards.join('') || '<p class="sub center">Sem votos registrados.</p>') + '</div></div>';
@@ -212,8 +268,8 @@ async function start(k){
     K = k; D = j; try{ sessionStorage.setItem('memespectiva_k', k); }catch(e){}
   }catch(e){ if(err) err.textContent = 'Não consegui falar com o n8n: ' + e; return; }
   buildSlides(); cur = 0; render();
-  D.retro.concat(D.perguntas.filter(p => p.arquivo_id).map(p => ({id:p.arquivo_id}))).forEach(m => { const i = new Image(); i.src = thumb(m.id); });
-  await Promise.all([loadMedia('abertura', CFG.VIDEO_ABERTURA, D.videoAbertura), loadMedia('apuracao', CFG.MIDIA_APURACAO, D.midiaApuracao), ...D.perguntas.filter(p => p.vinheta).map(p => loadMedia('vinheta' + p.numero, /^https?:/.test(p.vinheta) || p.vinheta.includes('/') ? p.vinheta : 'assets/' + p.vinheta, ''))]);
+  D.retro.concat(D.perguntas.filter(p => p.arquivo_id).map(p => ({id:p.arquivo_id})), ...D.perguntas.map(p => p.opcoes || [])).forEach(m => { const i = new Image(); i.src = thumb(m.id); });
+  await Promise.all([loadMedia('abertura', CFG.VIDEO_ABERTURA, D.videoAbertura), loadMedia('apuracao', CFG.MIDIA_APURACAO, D.midiaApuracao), ...D.perguntas.filter(p => p.vinheta).map(p => { const v = p.vinheta; const remoto = /drive\.google|youtu|^[-\w]{25,}$/.test(v); return loadMedia('vinheta' + p.numero, remoto ? '' : (/^https?:/.test(v) || v.includes('/') ? v : 'assets/' + v), remoto ? v : ''); })]);
   const st = k => !media[k] ? 'não configurado' : media[k].kind === 'erro' ? 'ERRO (' + media[k].msg + ')' : 'ok, ' + media[k].src;
   const el = document.getElementById('ld'); if(el) el.innerHTML = 'Abertura: ' + esc(st('abertura')) + '<br>Apuração: ' + esc(st('apuracao')) + '<br>Vinhetas: ' + D.perguntas.filter(p => p.vinheta).map(p => p.numero + ' ' + (media['vinheta' + p.numero] && media['vinheta' + p.numero].kind !== 'erro' ? 'ok' : 'FALTA ' + esc(p.vinheta))).join(' · ') + '<br>' + D.retro.length + ' memes na Memespectiva · ' + D.perguntas.length + ' perguntas';
   post('/memelhao-controle', {k:K, acao:'reset', titulo:D.titulo});

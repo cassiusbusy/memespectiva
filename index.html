@@ -3,18 +3,20 @@
 <script src="config.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;background:radial-gradient(ellipse at top,#0b2a7a,#06134a 70%);color:#fff;font-family:Arial,sans-serif;padding:20px;display:flex;flex-direction:column;gap:16px}
+body{min-height:100vh;background:repeating-linear-gradient(112deg,rgba(255,255,255,.05) 0 8px,transparent 8px 40px),radial-gradient(ellipse at top,#2457d6,#0c2a82 60%,#04103f);color:#fff;font-family:Arial,sans-serif;padding:20px;display:flex;flex-direction:column;gap:16px}
 h1{font-family:"Arial Black",Arial,sans-serif;color:#ffcc33;font-size:22px;text-align:center}
 #q{font-size:19px;font-weight:bold;text-align:center;min-height:24px}
 #info{font-size:15px;text-align:center;color:#cfe0ff}
-.b{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:linear-gradient(#1546c9,#0a2a86);border:3px solid #ffcc33;color:#fff;border-radius:40px;padding:14px 16px;font-size:17px;cursor:pointer}
-.b .l{flex:none;width:40px;height:40px;border-radius:50%;background:#ffcc33;color:#06134a;font:900 20px "Arial Black",Arial;display:flex;align-items:center;justify-content:center}
-.b.sel{background:linear-gradient(#d4a017,#ffcc33);color:#06134a}
-.b.sel .l{background:#06134a;color:#ffcc33}
+.b{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:linear-gradient(180deg,#e8412f,#b5121b 55%,#8e0c14);border:3px solid #ffe9a8;color:#fff;border-radius:40px;padding:12px 16px 12px 10px;font:italic 900 16px 'Arial Black',Arial;text-transform:uppercase;text-shadow:1px 1px 0 #5a0006;cursor:pointer}
+.b img{width:96px;height:72px;object-fit:cover;border-radius:8px;border:2px solid #ffe9a8;flex:none}
+.logo{display:block;max-width:80%;max-height:120px;margin:0 auto;filter:drop-shadow(0 4px 6px #000a)}
+.b .l{flex:none;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#dfe6ff 60%,#9fb2e8);color:#1747c4;border:2px solid #0c2a82;text-shadow:none;font-style:normal;font:900 20px "Arial Black",Arial;display:flex;align-items:center;justify-content:center}
+.b.sel{background:linear-gradient(180deg,#ffe98a,#ffc61a 60%,#d99a00);color:#3a1a00;text-shadow:none}
+
 .b:disabled{opacity:.5}
 #wait{text-align:center;font-size:18px;color:#cfe0ff;margin-top:30px;line-height:1.5}
 </style></head><body>
-<p style="text-align:center;letter-spacing:.25em;color:#8ecae6;font-size:12px">MEMESPECTIVA 2026</p><h1 id="tit">Show do Memelhão</h1>
+<p style="text-align:center;letter-spacing:.25em;color:#8ecae6;font-size:12px">MEMESPECTIVA 2026</p><img class="logo" src="assets/logo.png" alt="Show do Memelhão"><h1 id="tit" style="display:none">Show do Memelhão</h1>
 <div id="q"></div><div id="alts"></div><div id="info"></div><div id="wait"></div>
 <script>
 const API = String((window.MEMESPECTIVA || {}).API || '').replace(/\/$/, '');
@@ -26,7 +28,7 @@ function draw(){
   if(st.aberta && st.pergunta){
     w.textContent = '';
     q.textContent = 'Pergunta ' + st.pergunta + ': ' + (st.texto || '');
-    a.innerHTML = (st.alts || []).map((t,j) => '<button class="b' + (meus[st.pergunta] === L[j] ? ' sel' : '') + '" data-a="' + L[j] + '"' + (sending ? ' disabled' : '') + '><span class="l">' + L[j] + '</span><span>' + esc(t) + '</span></button>').join('<div style="height:10px"></div>');
+    a.innerHTML = (st.alts || []).map((t,j) => '<button class="b' + (meus[st.pergunta] === L[j] ? ' sel' : '') + '" data-a="' + L[j] + '"' + (sending ? ' disabled' : '') + '><span class="l">' + L[j] + '</span>' + (st.imgs && st.imgs[j] ? '<img src="https://drive.google.com/thumbnail?id=' + encodeURIComponent(st.imgs[j]) + '&sz=w400" alt="">' : '') + '<span>' + esc(t) + '</span></button>').join('<div style="height:10px"></div>');
     a.querySelectorAll('button').forEach(b => b.onclick = () => votar(b.dataset.a));
     info.textContent = meus[st.pergunta] ? 'Voto registrado: ' + meus[st.pergunta] + '. Dá para trocar até a pergunta fechar.' : 'Toque numa alternativa.';
   } else {

@@ -1,0 +1,11 @@
+Vídeos do show (duas opções, escolha a mais fácil):
+
+1) Pelo Google Drive (mais fácil): cole o link do vídeo na planilha.
+   - abertura e Bob Esponja: aba show_config (video_abertura, midia_apuracao)
+   - diretores "posso perguntar?": aba show_perguntas, coluna "vinheta" (um link por pergunta; pode repetir)
+
+2) Pelo GitHub: suba nesta pasta com estes nomes
+   - abertura.mp4, apuracao.mp4
+   - p1.mp4 ... p5.mp4 (e deixe "p1.mp4" etc. na coluna vinheta)
+
+logo.png = logo do Show do Memelhão usada no telão e no celular.
