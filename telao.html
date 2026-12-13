@@ -70,6 +70,12 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:
 .pv.aluc{background:linear-gradient(160deg,#3b0b6e,#7a1fa2);color:#fff;border-top:1.2vh solid #ff7af5}.pv.aluc h3{color:#ffb3f7}
 .quem{text-align:center;font:italic 2.6vh Georgia,serif;color:#cfe0ff}
 #stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:3vh 4vw}
+.rsplit{position:absolute;inset:0;display:grid;grid-template-columns:52vw 1fr}
+.rsplit .palco{border-right:.5vh solid #ffd54a}
+.rdir{display:flex;flex-direction:column;justify-content:center;gap:1vh;padding:3vh 2.6vw;background:repeating-linear-gradient(112deg,rgba(255,255,255,.06) 0 .8vw,transparent .8vw 4vw),linear-gradient(180deg,#2457d6 0%,#163fae 45%,#0c2a82 100%)}
+.rdir .bar{grid-template-columns:5.6vh 1fr 10vh;margin:.9vh 0}
+.rdir .bar .track{height:6.4vh}.rdir .bar .txt{font-size:2.1vh;white-space:normal;line-height:1.15}
+.rdir .coment{font-size:2.4vh;margin-top:1vh}
 .bar .thumb{width:9vh;height:7vh;object-fit:cover;border-radius:.6vh;border:.3vh solid #ffd54a}
 .gold{color:#ffcc33;text-shadow:0 0 18px #ffcc3366}
 .center{text-align:center}
@@ -138,11 +144,11 @@ async function blobMedia(url){ const r = await fetch(url, {cache:'no-store'}); i
 function chaveDoSlide(s){ return !s ? '' : s.t === 'abertura' ? 'abertura' : s.t === 'apuracao' ? 'apuracao' : s.t === 'final' ? 'final' : s.t === 'vinheta' ? 'vinheta' + s.p.numero : ''; }
 async function loadMedia(key, local, v){ await carregaMedia(key, local, v); if(typeof S !== 'undefined' && chaveDoSlide(S[cur]) === key) render(); atualizaStatus(); }
 async function carregaMedia(key, local, v){
-  if(local){ try{ media[key] = await blobMedia(local); media[key].src = 'arquivo ' + local; return; }catch(e){} }
+  if(local){ try{ media[key] = await blobMedia(local); media[key].src = 'arquivo ' + local; media[key].origem = local; return; }catch(e){} }
   if(!v){ media[key] = null; return; }
   const yt = ytId(v);
   if(yt){ media[key] = {kind:'yt', id:yt, src:'YouTube'}; return; }
-  try{ media[key] = await blobMedia(API + '/memelhao-midia?k=' + encodeURIComponent(K) + '&id=' + encodeURIComponent(driveId(v))); media[key].src = 'Google Drive'; }
+  try{ media[key] = await blobMedia(API + '/memelhao-midia?k=' + encodeURIComponent(K) + '&id=' + encodeURIComponent(driveId(v))); media[key].src = 'Google Drive'; media[key].origem = 'drive:' + driveId(v); }
   catch(e){ media[key] = {kind:'erro', msg:String(e)}; }
 }
 
@@ -190,6 +196,8 @@ function telaPara(s){
   else if(s.t === 'artigo') t = {tipo:'texto', titulo:'Lei Complementar do Happy Hour nº 1/2026 · Art. ' + (s.i+1) + 'º', texto:s.x.absurdo, extra:(s.x.serio ? 'Parágrafo único. ' + s.x.serio : '') + (s.x.nome ? '\n— proposto por ' + s.x.nome : '')};
   else if(s.t === 'previsao') t = {tipo:'texto', titulo:'Previsões 2027' + (s.x.nome ? ' · ' + s.x.nome : ''), texto:'🧠 Inteligência Real: ' + s.x.real, extra:'🤖 Inteligência Alucinatória: ' + s.x.aluc};
   else if(s.t === 'titulo') t = {tipo:'texto', titulo:s.h, texto:s.sub || ''};
+  else if(s.t === 'abertura' || s.t === 'apuracao' || s.t === 'final') t = {tipo:'video', id:s.t, titulo: s.t === 'abertura' ? D.titulo : s.t === 'apuracao' ? 'Apurando os votos…' : ''};
+  else if(s.t === 'vinheta') t = {tipo:'video', id:'vinheta' + s.p.numero, titulo:'Posso perguntar?', texto:s.p.valendo || ''};
   const k = JSON.stringify(t);
   if(k === ultimaTela) return; ultimaTela = k;
   post('/memelhao-controle', {k:K, acao:'tela', tela:t || {}});
@@ -325,11 +333,17 @@ function render(){
   if(s.t === 'resultado'){
     const p = s.p, c = counts(p.numero), tot = c.total || 0;
     const max = Math.max(...L.map(x => c.counts[x] || 0));
-    const bars = '<div class="res" style="max-width:none">' + '<h2 class="gold" style="font-style:italic;text-transform:uppercase">Resultado</h2><p class="sub" style="margin:0 0 1vh">' + tot + (tot === 1 ? ' voto' : ' votos') + '</p>'
-      + L.map((x,j) => { const n = c.counts[x] || 0, pc = tot ? Math.round(100*n/tot) : 0; const lab = isEscolha(p) && p.opcoes[j] ? '<img class="thumb" src="' + thumb(p.opcoes[j].id) + '">' : '<span class="l">' + x + '</span>'; return '<div class="bar' + (n === max && n > 0 ? ' win' : '') + '" style="grid-template-columns:' + (isEscolha(p) ? '9vh' : '6vh') + ' 1fr 12vh">' + lab + '<div class="track"><div class="fill" data-w="' + pc + '"></div><span class="txt">' + x + ' · ' + esc(p.alts[j]) + '</span></div><span class="n">' + pc + '%</span></div>'; }).join('')
+    const win = L.findIndex(x => (c.counts[x]||0) === max && max > 0);
+    let esq;
+    if(isEscolha(p)) esq = '<div class="grade">' + p.opcoes.slice(0,4).map((m,j) => '<div class="g"><div style="position:relative;display:inline-block' + (j === win ? ';transform:scale(1.06)' : ';opacity:.45') + '"><img src="' + thumb(m.id) + '"' + (j === win ? ' style="border-color:#fff;box-shadow:0 0 4vh #ffd54a"' : '') + '><span class="l">' + L[j] + '</span></div></div>').join('') + '</div>';
+    else if(p.arquivo_id) esq = '<img class="meme" src="' + thumb(p.arquivo_id) + '">';
+    else esq = '<h2 class="gold center">' + esc(p.pergunta) + '</h2>';
+    const dir = '<div class="rdir"><img class="logo" src="assets/logo.png" alt="" style="max-height:13vh;margin:0 auto 1vh">'
+      + '<div class="pq"><small>RESULTADO · PERGUNTA ' + (s.i+1) + ' DE ' + D.perguntas.length + '</small><b>' + esc(p.pergunta) + '</b></div>'
+      + '<p class="sub" style="margin:.4vh 0">' + tot + (tot === 1 ? ' voto' : ' votos') + (p.valendo ? ' · ' + esc(p.valendo) : '') + '</p>'
+      + L.map((x,j) => { const n = c.counts[x] || 0, pc = tot ? Math.round(100*n/tot) : 0; return '<div class="bar' + (n === max && n > 0 ? ' win' : '') + '"><span class="l">' + x + '</span><div class="track"><div class="fill" data-w="' + pc + '"></div><span class="txt">' + esc(p.alts[j]) + '</span></div><span class="n">' + pc + '%</span></div>'; }).join('')
       + (p.comentario ? '<p class="coment">' + esc(p.comentario) + '</p>' : '') + '</div>';
-    stage.innerHTML = '<div class="sm">' + painelHtml(p, s.i, {tempo:'⏱'}) + '<div class="palco" style="flex-direction:column">' + bars + '</div></div>';
-    stage.querySelectorAll('.op').forEach(o => { const j = Number(o.dataset.i); if((c.counts[L[j]]||0) === max && max > 0) o.classList.add('win'); });
+    stage.innerHTML = '<div class="rsplit"><div class="palco">' + esq + '</div>' + dir + '</div>';
     requestAnimationFrame(() => setTimeout(() => stage.querySelectorAll('.fill').forEach(f => f.style.width = f.dataset.w + '%'), 50));
     return;
   }
@@ -387,9 +401,11 @@ async function start(k){
   }catch(e){ if(err) err.textContent = 'Não consegui falar com o n8n: ' + e; return; }
   buildSlides(); cur = 0; render();
   D.retro.concat(D.perguntas.filter(p => p.arquivo_id).map(p => ({id:p.arquivo_id})), ...D.perguntas.map(p => p.opcoes || [])).forEach(m => { const i = new Image(); i.src = thumb(m.id); });
+  await post('/memelhao-controle', {k:K, acao:'reset', titulo:D.titulo});
   await Promise.all([loadMedia('abertura', CFG.VIDEO_ABERTURA, D.videoAbertura), loadMedia('apuracao', CFG.MIDIA_APURACAO, D.midiaApuracao), loadMedia('musica', CFG.MUSICA_RETRO, D.musicaRetro), loadMedia('final', CFG.VIDEO_FINAL, D.videoFinal), ...D.perguntas.filter(p => p.vinheta).map(p => { const v = p.vinheta; const remoto = /drive\.google|youtu|^[-\w]{25,}$/.test(v); return loadMedia('vinheta' + p.numero, remoto ? '' : (/^https?:/.test(v) || v.includes('/') ? v : 'assets/' + v), remoto ? v : ''); })]);
+  const vids = ['abertura','apuracao','final', ...D.perguntas.filter(p => p.vinheta).map(p => 'vinheta' + p.numero)].filter(k => media[k] && media[k].origem).map(k => ({k, src: media[k].origem}));
   atualizaStatus();
-  post('/memelhao-controle', {k:K, acao:'reset', titulo:D.titulo});
+  post('/memelhao-controle', {k:K, acao:'videos', videos:vids});
 }
 buildSlides(); render();
 try{ const k = sessionStorage.getItem('memespectiva_k'); if(k) start(k); }catch(e){}
