@@ -132,8 +132,8 @@ function montaPassos(){
   SL.midias = lista;
 }
 async function baixaTudo(){ if(SL.baixando) return; SL.baixando = true;
-  const prox = () => SL.midias.filter(v => !VID[v.k] && !BAIXANDO[v.k] && !(FALHAS[v.k] >= 3))[0];
-  const w = async () => { let v; while((v = prox())){ await baixa(v); if(!VID[v.k]) FALHAS[v.k] = (FALHAS[v.k] || 0) + 1; else if(SL.ativo){ const p = SL.passos[SL.i]; if(p && p.t === 'video' && p.k === v.k && !document.querySelector('#show video,#show img.bob')) renderSL(); if(v.k === 'musica') tocaMusica(); } } };
+  const prox = () => SL.midias.filter(v => !VID[v.k] && !BAIXANDO[v.k] && !(FALHAS[v.k] >= 4))[0];
+  const w = async () => { let v; while((v = prox())){ await baixa(v); if(!VID[v.k]){ FALHAS[v.k] = (FALHAS[v.k] || 0) + 1; await new Promise(r => setTimeout(r, 2500 * FALHAS[v.k])); } else if(SL.ativo){ const p = SL.passos[SL.i]; if(p && p.t === 'video' && p.k === v.k && !document.querySelector('#show video,#show img.bob')) renderSL(); if(v.k === 'musica') tocaMusica(); } } };
   await Promise.all([w(), w()]); SL.baixando = false; }
 function showLivre(){
   const chave = JSON.stringify([st.livreDados, st.livreExtra]);
@@ -180,7 +180,7 @@ function renderSL(){
     const v = VID[p.k];
     const cab = '<span class="tt">' + esc(p.titulo || '') + '</span>' + (p.texto ? '<span class="ex">' + esc(p.texto) + '</span>' : '');
     if(!v){
-      const falhou = FALHAS[p.k] >= 3;
+      const falhou = FALHAS[p.k] >= 4;
       el.innerHTML = '<div class="tela">' + cab + '<span class="tx">' + (falhou ? 'Não deu para baixar este vídeo.' : '⏳ Carregando o vídeo…') + '</span>' + btn('Pular ⏭', 'leve') + '</div>';
       el.querySelector('.leve').onclick = proximo; if(falhou) SL.timer = setTimeout(proximo, 1500); return;
     }
