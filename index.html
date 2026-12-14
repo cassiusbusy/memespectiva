@@ -19,6 +19,12 @@ h1{font-family:"Arial Black",Arial,sans-serif;color:#ffcc33;font-size:22px;text-
 .tela .tt{font:italic 900 14px 'Arial Black',Arial;color:#ffe27a;text-transform:uppercase;letter-spacing:.05em}
 .tela .tx{font:18px/1.45 Georgia,serif;white-space:pre-line}
 .tela .ex{font:16px/1.45 Georgia,serif;color:#cfe0ff;white-space:pre-line}
+.folha{background:#fffdf3;color:#1a1a1a;border-radius:12px;padding:18px;border-left:8px solid #b5121b;font:17px/1.45 Georgia,serif;box-shadow:0 8px 24px #000a}
+.folha p{margin-top:8px}.folha b{font-family:'Arial Black',Arial;color:#b5121b}.folha .par{font-size:15px;color:#333}.folha .ass{text-align:right;font-style:italic;color:#555;font-size:14px}
+.pv{border-radius:12px;padding:14px;margin-top:10px;font:16px/1.45 Georgia,serif;box-shadow:0 8px 24px #000a}
+.pv b{font:italic 900 13px 'Arial Black',Arial;text-transform:uppercase}
+.pv.real{background:#fffdf3;color:#1a1a1a;border-top:6px solid #1747c4}.pv.real b{color:#1747c4}
+.pv.aluc{background:linear-gradient(160deg,#3b0b6e,#7a1fa2);color:#fff;border-top:6px solid #ff7af5}.pv.aluc b{color:#ffb3f7}
 .nav{display:block;margin:10px auto 0;padding:10px 18px;border-radius:24px;border:2px solid #ffe9a8;background:linear-gradient(180deg,#e8412f,#8e0c14);color:#fff;font:bold 15px Arial}
 .nav.grande{padding:14px 30px;font-size:18px;background:linear-gradient(180deg,#ffe98a,#ffc61a 60%,#d99a00);color:#3a1a00}
 .nav.leve{background:none;border-color:#ffe27a88;color:#ffe27a}
@@ -114,10 +120,14 @@ async function votarLivre(n, alt){
 let modoLista = false;
 const SL = { ativo:false, passos:[], i:0, timer:null, chave:'', musica:null, pausado:false,
   parar(){ clearTimeout(this.timer); this.ativo = false; if(this.musica){ this.musica.pause(); } } };
-function salvaPasso(){ try{ localStorage.setItem('memelhao_passo', String(SL.i)); }catch(e){} }
+const idPasso = p => p ? p.t + ':' + (p.k || (p.q && p.q.numero) || (p.i != null ? p.i : '') ) + ':' + (p.h || '') : '';
+function salvaPasso(){ try{ localStorage.setItem('memelhao_passo2', idPasso(SL.passos[SL.i])); }catch(e){} }
 function montaPassos(){
   const X = st.livreExtra, P = st.livreDados, ps = [{t:'capa'}];
   (X.retro || []).forEach((m,i) => ps.push({t:'retro', m, i, n:X.retro.length}));
+  const art = X.artigos || [], prev = X.previsoes || [];
+  if(art.length){ ps.push({t:'secao', h:'Lei Complementar do Happy Hour nº 1/2026', sub:'Artigos propostos pelo setor'}); art.forEach((x,i) => ps.push({t:'artigo', x, i, n:art.length})); }
+  if(prev.length){ ps.push({t:'secao', h:'Previsões 2027', sub:'Inteligência Real × Inteligência Alucinatória'}); prev.forEach((x,i) => ps.push({t:'previsao', x, i, n:prev.length})); }
   ps.push({t:'valendo'});
   if(X.abertura) ps.push({t:'video', k:'abertura', titulo:X.titulo || 'Show do Memelhão'});
   P.forEach(q => { if(q.vinheta) ps.push({t:'video', k:'v' + q.numero, titulo:'Posso perguntar?', texto:q.valendo}); ps.push({t:'pergunta', q}); });
@@ -139,8 +149,8 @@ function showLivre(){
   const chave = JSON.stringify([st.livreDados, st.livreExtra]);
   if(SL.ativo && chave === SL.chave) return;
   SL.chave = chave; SL.ativo = true; montaPassos();
-  let i = 0; try{ i = Number(localStorage.getItem('memelhao_passo')) || 0; }catch(e){}
-  SL.i = Math.min(i, SL.passos.length - 1);
+  let i = 0; try{ const k = localStorage.getItem('memelhao_passo2'); if(k){ i = Math.max(0, SL.passos.findIndex(p => idPasso(p) === k)); } }catch(e){}
+  SL.i = i;
   baixaTudo(); renderSL();
 }
 function vaiPara(i){ clearTimeout(SL.timer); SL.i = Math.max(0, Math.min(i, SL.passos.length - 1)); salvaPasso(); renderSL(); window.scrollTo(0,0); }
@@ -168,8 +178,18 @@ function renderSL(){
     el.innerHTML = '<div class="tela"><span class="tt">Memespectiva 2026 · #' + (p.i+1) + ' de ' + p.n + '</span><img class="kb" src="' + TH(p.m.id, 1200) + '" alt="meme">' + (p.m.legenda ? '<span class="ex">“' + esc(p.m.legenda) + '”</span>' : '')
       + '<div class="barra">' + btn('◀') + btn(SL.pausado ? '▶' : '⏸') + btn('▶▶') + btn('Pular memes ⏭', 'leve') + '</div></div>';
     const b = el.querySelectorAll('.barra button');
-    b[0].onclick = () => vaiPara(SL.i - 1); b[1].onclick = () => { SL.pausado = !SL.pausado; renderSL(); }; b[2].onclick = proximo; b[3].onclick = () => vaiPara(SL.passos.findIndex(x => x.t === 'valendo'));
+    b[0].onclick = () => vaiPara(SL.i - 1); b[1].onclick = () => { SL.pausado = !SL.pausado; renderSL(); }; b[2].onclick = proximo; b[3].onclick = () => vaiPara(SL.passos.findIndex(x => x.t !== 'retro' && x.t !== 'capa'));
     if(!SL.pausado) SL.timer = setTimeout(proximo, (X.segRetro || 5) * 1000);
+    return;
+  }
+  if(p.t === 'secao' || p.t === 'artigo' || p.t === 'previsao'){
+    let corpo;
+    if(p.t === 'secao') corpo = '<div class="tela"><span class="tt">' + esc(p.h) + '</span><span class="tx">' + esc(p.sub) + '</span></div>';
+    else if(p.t === 'artigo') corpo = '<div class="folha"><span class="tt" style="color:#b5121b">Lei Complementar do Happy Hour nº 1/2026</span><p><b>Art. ' + (p.i+1) + 'º</b> ' + esc(p.x.absurdo) + '</p>' + (p.x.serio ? '<p class="par"><b>Parágrafo único.</b> ' + esc(p.x.serio) + '</p>' : '') + (p.x.nome ? '<p class="ass">Proposto por ' + esc(p.x.nome) + '</p>' : '') + '</div>';
+    else corpo = '<span class="tt" style="display:block;text-align:center">Previsões 2027' + (p.x.nome ? ' · ' + esc(p.x.nome) : '') + '</span><div class="pv real"><b>🧠 Inteligência Real</b><br>' + esc(p.x.real || '—') + '</div><div class="pv aluc"><b>🤖 Inteligência Alucinatória</b><br>' + esc(p.x.aluc || '—') + '</div>';
+    el.innerHTML = corpo + '<div class="barra">' + btn('◀', 'leve') + btn('Próximo ▶', 'grande') + btn('Pular para a votação ⏭', 'leve') + '</div>';
+    const b = el.querySelectorAll('.barra button');
+    b[0].onclick = () => vaiPara(SL.i - 1); b[1].onclick = proximo; b[2].onclick = () => vaiPara(SL.passos.findIndex(x => x.t === 'valendo'));
     return;
   }
   if(p.t === 'valendo'){
