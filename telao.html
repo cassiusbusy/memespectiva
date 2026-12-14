@@ -385,8 +385,9 @@ function prev(){ if(cur > 0){ leave(); cur--; render(); } }
 // ---------- votação livre (qualquer um vota quando quiser, pelo link) ----------
 async function mostraLivre(){ try{ const e = await (await fetch(API + '/memelhao-estado?t=' + Date.now(), {cache:'no-store'})).json(); const el = document.getElementById('lvst'); if(el) el.innerHTML = e.livre ? '<b style="color:#8f8">Votação livre: ABERTA ✔</b>' : 'Votação livre: fechada'; }catch(e){} }
 async function votacaoLivre(on){
-  const perguntas = on ? D.perguntas.map(p => ({numero:p.numero, pergunta:p.pergunta, alts:p.alts, img: !isEscolha(p) && p.arquivo_id ? p.arquivo_id : '', imgs: isEscolha(p) ? p.opcoes.slice(0,4).map(m => m.id) : []})) : [];
-  await post('/memelhao-controle', {k:K, acao:'livre', on, perguntas}); mostraLivre();
+  const fonte = (v, local) => { v = String(v || '').trim(); if(local && media && media[local] && media[local].origem) return media[local].origem; if(!v) return ''; if(/drive\.google|^[-\w]{25,}$/.test(v)) return 'drive:' + driveId(v); return /^https?:|\//.test(v) ? v : 'assets/' + v; };
+  const perguntas = on ? D.perguntas.map(p => ({numero:p.numero, pergunta:p.pergunta, alts:p.alts, img: !isEscolha(p) && p.arquivo_id ? p.arquivo_id : '', imgs: isEscolha(p) ? p.opcoes.slice(0,4).map(m => m.id) : [], vinheta: fonte(p.vinheta, 'vinheta' + p.numero), valendo: p.valendo})) : [];
+  await post('/memelhao-controle', {k:K, acao:'livre', on, perguntas, titulo:D.titulo, segRetro:D.segRetro, retro:D.retro, abertura:fonte(D.videoAbertura, 'abertura'), apuracao:fonte(D.midiaApuracao, 'apuracao'), musica:fonte(D.musicaRetro, 'musica')}); mostraLivre();
 }
 async function irProResultado(){
   if(!confirmaFim()) return;
