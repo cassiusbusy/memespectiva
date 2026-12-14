@@ -70,6 +70,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:
 .pv.aluc{background:linear-gradient(160deg,#3b0b6e,#7a1fa2);color:#fff;border-top:1.2vh solid #ff7af5}.pv.aluc h3{color:#ffb3f7}
 .quem{text-align:center;font:italic 2.6vh Georgia,serif;color:#cfe0ff}
 #stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:3vh 4vw}
+.livrebox{display:flex;flex-wrap:wrap;gap:1vw;justify-content:center;align-items:center;margin-top:2vh;font:2vh Arial}
+.livrebox button{font:bold 2vh Arial;padding:1vh 1.4vw;border-radius:3vh;border:.3vh solid #ffe9a8;background:linear-gradient(180deg,#e8412f,#8e0c14);color:#fff;cursor:pointer}
 #ctl{position:fixed;right:6px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:6px;padding:6px;border-radius:30px;background:#04103fd9;border:2px solid #ffd54a;box-shadow:0 6px 20px #000a;transition:opacity .4s}
 #ctl.oculto{opacity:.12}
 #ctl button{width:42px;height:42px;font-size:18px;border-radius:50%;border:2px solid #ffe9a8;background:linear-gradient(180deg,#e8412f,#8e0c14);color:#fff;line-height:1;padding:0;touch-action:manipulation}
@@ -284,7 +286,9 @@ function render(){
   if(s.t === 'loading'){
     stage.innerHTML = '<div class="center"><p style="font-family:Arial;letter-spacing:.3em;color:#8ecae6;font-size:2.2vh">MEMESPECTIVA 2026</p><img class="logo" src="assets/logo.png" alt="' + esc(D ? D.titulo : 'Show do Memelhão') + '" style="max-height:34vh;margin:2vh auto"><p class="sub" id="ld">' + (D ? 'Carregando mídias…' : 'Digite a chave do apresentador') + '</p>'
       + (D ? '<div style="display:flex;justify-content:center;margin-top:3vh"><div class="qrbox">' + QRSVG + '</div></div><p class="sub">Celulares: ' + esc(VOTE_URL) + '</p><p class="sub">Tudo pronto? <b>F</b> = tela cheia · <b>→</b> = começar</p>'
+           + '<div class="livrebox"><span id="lvst">Votação livre: …</span><button id="lvon">🗳️ Abrir votação livre</button><button id="lvoff">🏁 Encerrar e ir para o resultado</button></div>'
            : '<div class="key"><input id="kin" type="password" placeholder="chave" autofocus><button id="kbt">Entrar</button></div><p class="err" id="kerr"></p>') + '</div>';
+    if(D){ document.getElementById('lvon').onclick = () => votacaoLivre(true); document.getElementById('lvoff').onclick = () => irProResultado(); mostraLivre(); }
     if(!D){ const go = () => start(document.getElementById('kin').value.trim()); document.getElementById('kbt').onclick = go; document.getElementById('kin').onkeydown = e => { e.stopPropagation(); if(e.key === 'Enter') go(); }; }
     return;
   }
@@ -378,6 +382,21 @@ function render(){
 function leave(){ const s = S[cur]; if(s && s.t === 'pergunta') post('/memelhao-controle', {k:K, acao:'fechar', pergunta:s.p.numero}); }
 function next(){ if(!D) return; if(cur < S.length-1){ leave(); cur++; render(); } }
 function prev(){ if(cur > 0){ leave(); cur--; render(); } }
+// ---------- votação livre (qualquer um vota quando quiser, pelo link) ----------
+async function mostraLivre(){ try{ const e = await (await fetch(API + '/memelhao-estado?t=' + Date.now(), {cache:'no-store'})).json(); const el = document.getElementById('lvst'); if(el) el.innerHTML = e.livre ? '<b style="color:#8f8">Votação livre: ABERTA ✔</b>' : 'Votação livre: fechada'; }catch(e){} }
+async function votacaoLivre(on){
+  const perguntas = on ? D.perguntas.map(p => ({numero:p.numero, pergunta:p.pergunta, alts:p.alts, img: !isEscolha(p) && p.arquivo_id ? p.arquivo_id : '', imgs: isEscolha(p) ? p.opcoes.slice(0,4).map(m => m.id) : []})) : [];
+  await post('/memelhao-controle', {k:K, acao:'livre', on, perguntas}); mostraLivre();
+}
+async function irProResultado(){
+  if(!confirmaFim()) return;
+  await votacaoLivre(false);
+  await post('/memelhao-controle', {k:K, acao:'fechar', pergunta:0, fim:true});
+  resultado = null; await getRes();
+  const i = S.findIndex(x => x.t === 'titulo' && /resultado/i.test(x.h)); if(i >= 0){ cur = i; render(); }
+}
+let fimArmado = 0;
+function confirmaFim(){ const b = document.getElementById('lvoff'); if(Date.now() - fimArmado < 4000) return true; fimArmado = Date.now(); if(b){ b.textContent = 'Toque de novo para confirmar'; setTimeout(() => { if(b) b.textContent = '🏁 Encerrar e ir para o resultado'; }, 4000); } return false; }
 function pausar(){ paused = !paused; if(musica){ if(paused) musica.pause(); else if(S[cur].musica) musica.play().catch(()=>{}); } if(S[cur].t === 'retro') render(); }
 function telaCheia(){ const d = document, el = d.documentElement;
   if(d.fullscreenElement || d.webkitFullscreenElement){ (d.exitFullscreen || d.webkitExitFullscreen).call(d); }
@@ -391,6 +410,7 @@ document.addEventListener('keydown', e => {
   else if(e.key === 'u' || e.key === 'U') ajuda('U');
   else if(e.key === 'i' || e.key === 'I') ajuda('I');
   else if(e.key === 'f' || e.key === 'F') telaCheia();
+  else if(e.key === 'r' || e.key === 'R'){ fimArmado = Date.now(); irProResultado(); }
 });
 // ---------- controles de toque (celular / tablet) ----------
 (function(){
