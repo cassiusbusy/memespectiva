@@ -228,6 +228,6 @@ async function votar(alt){
   }catch(e){ document.getElementById('info').textContent = 'Sem conexão, tente de novo.'; }
   sending = false; draw();
 }
-async function tick(){ try{ const r = await fetch(API + '/memelhao-estado?t=' + Date.now(), {cache:'no-store'}); const n = await r.json(); const mudou = JSON.stringify(n) !== JSON.stringify(st); st = n; if(n.titulo) document.getElementById('tit').textContent = n.titulo; if(mudou && !sending) draw(); if(n.videos && n.videos.length) fila(); }catch(e){} }
+async function tick(){ try{ const r = await fetch(API + '/memelhao-estado?t=' + Date.now(), {cache:'no-store'}); const n = await r.json(); const mudou = JSON.stringify(n) !== JSON.stringify(st); st = n; if(n.titulo) document.getElementById('tit').textContent = n.titulo; if(mudou && !sending) draw(); if(n.videos && n.videos.length && !(n.livre && n.livreExtra)) fila(); }catch(e){} }
 tick(); setInterval(tick, 2500); draw();
 </script></body></html>
