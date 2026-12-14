@@ -70,6 +70,12 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:
 .pv.aluc{background:linear-gradient(160deg,#3b0b6e,#7a1fa2);color:#fff;border-top:1.2vh solid #ff7af5}.pv.aluc h3{color:#ffb3f7}
 .quem{text-align:center;font:italic 2.6vh Georgia,serif;color:#cfe0ff}
 #stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:3vh 4vw}
+#ctl{position:fixed;right:6px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:6px;padding:6px;border-radius:30px;background:#04103fd9;border:2px solid #ffd54a;box-shadow:0 6px 20px #000a;transition:opacity .4s}
+#ctl.oculto{opacity:.12}
+#ctl button{width:42px;height:42px;font-size:18px;border-radius:50%;border:2px solid #ffe9a8;background:linear-gradient(180deg,#e8412f,#8e0c14);color:#fff;line-height:1;padding:0;touch-action:manipulation}
+#ctl button.grande{height:62px;border-radius:24px;background:linear-gradient(180deg,#ffe98a,#ffc61a 60%,#d99a00);color:#3a1a00;font-size:22px}
+@media (pointer:coarse){ #hint{display:none} }
+@media (pointer:coarse) and (orientation:portrait){ #stage::after{content:"↻ Gire o celular para deitado";position:fixed;top:8px;left:50%;transform:translateX(-50%);font:14px Arial;color:#ffe27a;background:#04103fcc;padding:4px 10px;border-radius:12px} }
 .rsplit{position:absolute;inset:0;display:grid;grid-template-columns:52vw 1fr}
 .rsplit .palco{border-right:.5vh solid #ffd54a}
 .rdir{display:flex;flex-direction:column;justify-content:center;gap:1vh;padding:3vh 2.6vw;background:repeating-linear-gradient(112deg,rgba(255,255,255,.06) 0 .8vw,transparent .8vw 4vw),linear-gradient(180deg,#2457d6 0%,#163fae 45%,#0c2a82 100%)}
@@ -372,14 +378,38 @@ function render(){
 function leave(){ const s = S[cur]; if(s && s.t === 'pergunta') post('/memelhao-controle', {k:K, acao:'fechar', pergunta:s.p.numero}); }
 function next(){ if(!D) return; if(cur < S.length-1){ leave(); cur++; render(); } }
 function prev(){ if(cur > 0){ leave(); cur--; render(); } }
+function pausar(){ paused = !paused; if(musica){ if(paused) musica.pause(); else if(S[cur].musica) musica.play().catch(()=>{}); } if(S[cur].t === 'retro') render(); }
+function telaCheia(){ const d = document, el = d.documentElement;
+  if(d.fullscreenElement || d.webkitFullscreenElement){ (d.exitFullscreen || d.webkitExitFullscreen).call(d); }
+  else { const f = el.requestFullscreen || el.webkitRequestFullscreen; if(f) f.call(el); }
+  try{ screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape').catch(()=>{}); }catch(e){} }
 document.addEventListener('keydown', e => {
+  if(e.target && e.target.id === 'kin') return;
   if(e.key === 'ArrowRight' || e.key === 'PageDown') next();
   else if(e.key === 'ArrowLeft' || e.key === 'PageUp') prev();
-  else if(e.key === ' '){ paused = !paused; if(musica){ if(paused) musica.pause(); else if(S[cur].musica) musica.play().catch(()=>{}); } if(S[cur].t === 'retro') render(); e.preventDefault(); }
+  else if(e.key === ' '){ pausar(); e.preventDefault(); }
   else if(e.key === 'u' || e.key === 'U') ajuda('U');
   else if(e.key === 'i' || e.key === 'I') ajuda('I');
-  else if(e.key === 'f' || e.key === 'F'){ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+  else if(e.key === 'f' || e.key === 'F') telaCheia();
 });
+// ---------- controles de toque (celular / tablet) ----------
+(function(){
+  const toque = matchMedia('(pointer:coarse)').matches || /[?&]controles=1/.test(location.search);
+  if(!toque) return;
+  const bar = document.createElement('div'); bar.id = 'ctl';
+  bar.innerHTML = '<button data-a="prev" aria-label="Voltar">◀</button><button data-a="pausa" aria-label="Pausar">⏯</button><button data-a="U" aria-label="Ajuda dos universitários">🎓</button><button data-a="I" aria-label="Ajuda do IPPUC">🏛️</button><button data-a="cheia" aria-label="Tela cheia">⛶</button><button data-a="next" class="grande" aria-label="Avançar">▶</button>';
+  document.body.appendChild(bar);
+  let esconde;
+  const mostra = () => { bar.classList.remove('oculto'); clearTimeout(esconde); esconde = setTimeout(() => bar.classList.add('oculto'), 5000); };
+  bar.addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; e.stopPropagation(); mostra();
+    const a = b.dataset.a; if(a === 'next') next(); else if(a === 'prev') prev(); else if(a === 'pausa') pausar(); else if(a === 'cheia') telaCheia(); else ajuda(a); });
+  let x0 = null, y0 = null;
+  document.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive:true});
+  document.addEventListener('touchend', e => { mostra(); if(x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if(e.target.closest && (e.target.closest('#ctl') || e.target.closest('input,button'))) return;
+    if(Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) { dx < 0 ? next() : prev(); } }, {passive:true});
+  mostra();
+})();
 function atualizaStatus(){
   if(!D) return;
   const el = document.getElementById('ld'); if(!el) return;

@@ -31,8 +31,14 @@ const L = ['A','B','C','D'];
 // vídeos do show: o celular baixa um de cada vez, em segundo plano, e toca sem som junto com o telão
 const VID = {}, BAIXANDO = {}; let filaRodando = false;
 function srcVideo(src){ return src.startsWith('drive:') ? API + '/memelhao-midia?pub=1&id=' + encodeURIComponent(src.slice(6)) : src; }
-async function baixa(v){ if(VID[v.k] || BAIXANDO[v.k]) return; BAIXANDO[v.k] = true; try{ const r = await fetch(srcVideo(v.src)); if(r.ok){ const b = await r.blob(); if(b.size) VID[v.k] = {url: URL.createObjectURL(b), img: b.type.startsWith('image')}; } }catch(e){} BAIXANDO[v.k] = false; if(st.tela && st.tela.tipo === 'video' && st.tela.id === v.k) draw(true); }
-async function fila(){ if(filaRodando) return; filaRodando = true; const lista = (st.videos || []).slice(); const atual = st.tela && st.tela.tipo === 'video' ? st.tela.id : ''; lista.sort((a,b) => (b.k === atual) - (a.k === atual)); for(const v of lista) await baixa(v); filaRodando = false; }
+async function baixa(v){ if(VID[v.k] || BAIXANDO[v.k]) return; BAIXANDO[v.k] = true; try{ const r = await fetch(srcVideo(v.src)); if(r.ok){ const b = await r.blob(); if(b.size) VID[v.k] = {url: URL.createObjectURL(b), img: b.type.startsWith('image')}; } }catch(e){} BAIXANDO[v.k] = false; if(st.tela && st.tela.tipo === 'video' && !document.querySelector('#tela [data-k]')) draw(true); }
+// ordem do show: vinhetas 1, 2, 3…, Bob, vídeo final; a abertura (que já passou) por último. O que está no telão agora vai na frente.
+const peso = k => { const atual = st.tela && st.tela.tipo === 'video' ? st.tela.id : ''; if(k === atual) return -1; const m = /^vinheta(\d+)$/.exec(k); return m ? Number(m[1]) : k === 'apuracao' ? 100 : k === 'final' ? 200 : 300; };
+async function fila(){ if(filaRodando) return; filaRodando = true;
+  const pegaProximo = () => (st.videos || []).filter(v => !VID[v.k] && !BAIXANDO[v.k] && !(FALHAS[v.k] >= 3)).sort((a,b) => peso(a.k) - peso(b.k))[0];
+  const trabalhador = async () => { let v; while((v = pegaProximo())){ await baixa(v); if(!VID[v.k]) FALHAS[v.k] = (FALHAS[v.k] || 0) + 1; } };
+  await Promise.all([trabalhador(), trabalhador()]); filaRodando = false; }
+const FALHAS = {};
 let somLigado = false;
 const TH = (id, w) => 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w' + (w || 800); let st = {}, meus = {}, sending = false;
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -51,7 +57,7 @@ function draw(forca){
     if(t && t.tipo === 'video'){
       const v = VID[t.id]; w.textContent = '';
       const cab = (t.titulo ? '<span class="tt">' + esc(t.titulo) + '</span>' : '') + (t.texto ? '<span class="ex">' + esc(t.texto) + '</span>' : '');
-      if(!v){ tl.innerHTML = '<div class="tela">' + cab + '<span class="tx">📺 Olha o telão!</span></div>'; return; }
+      if(!v){ const tot = (st.videos || []).length, ok = Object.keys(VID).length; tl.innerHTML = '<div class="tela">' + cab + '<span class="tx">📺 Olha o telão!</span>' + (tot ? '<span class="ex">baixando os vídeos no seu celular: ' + ok + ' de ' + tot + '</span>' : '') + '</div>'; return; }
       if(forca || !tl.querySelector('[data-k="' + t.id + '"]')){
         tl.innerHTML = '<div class="tela">' + cab + (v.img ? '<img data-k="' + t.id + '" src="' + v.url + '">' : '<video data-k="' + t.id + '" src="' + v.url + '" autoplay playsinline ' + (somLigado ? '' : 'muted') + ' style="max-width:100%;max-height:60vh;border:3px solid #ffd54a;border-radius:10px;background:#000"></video><button class="som" style="background:none;border:1px solid #ffe27a;color:#ffe27a;border-radius:20px;padding:6px 14px;font-size:14px">' + (somLigado ? '🔇 tirar som' : '🔊 ligar som') + '</button>') + '</div>';
         const ve = tl.querySelector('video'); if(ve){ ve.play().catch(()=>{}); }
