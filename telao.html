@@ -195,6 +195,25 @@ function musicaPara(s){
   clearInterval(volTimer);
   volTimer = setInterval(() => { const d = volAlvo - musica.volume; if(Math.abs(d) < 0.02){ musica.volume = volAlvo; clearInterval(volTimer); if(volAlvo === 0) musica.pause(); } else musica.volume = Math.min(1, Math.max(0, musica.volume + Math.sign(d)*0.02)); }, 60);
 }
+// ---------- resultados também no celular (lidos da própria tela do telão) ----------
+const idDaImg = img => { const m = img && /id=([-\w]+)/.exec(img.getAttribute('src') || ''); return m ? m[1] : ''; };
+function telaDepois(s){
+  if(S[cur] !== s) return;
+  let t = null;
+  if(s.t === 'resultado'){
+    if(!stage.querySelector('.rdir')) return;
+    const imgs = [...stage.querySelectorAll('.rsplit .palco img')];
+    const destaque = imgs.find(i => /box-shadow/.test(i.getAttribute('style') || '')) || imgs[0];
+    const linhas = [...stage.querySelectorAll('.rdir .bar')].map(b => [b.querySelector('.l') ? b.querySelector('.l').textContent : '', (b.querySelector('.fill') || {dataset:{}}).dataset.w || '0', (b.querySelector('.txt') || {}).textContent || '', b.classList.contains('win') ? '1' : ''].join('|'));
+    t = {tipo:'resultado', id:idDaImg(destaque), titulo:'Resultado · pergunta ' + (s.i+1) + ' de ' + D.perguntas.length, texto:(s.p.pergunta || '') + ((stage.querySelector('.rdir .sub') || {}).textContent ? ' · ' + stage.querySelector('.rdir .sub').textContent : ''), extra:linhas.join('\n')};
+  } else if(s.t === 'podio'){
+    const cards = [...stage.querySelectorAll('.podio .card')].map(c => [(c.querySelector('h3') || {}).textContent || '', idDaImg(c.querySelector('img')), (c.querySelector('p') || {}).textContent || ''].join('|'));
+    t = {tipo:'podio', titulo:'Os grandes vencedores', extra:cards.join('\n')};
+  } else if(s.t === 'fim') t = {tipo:'texto', titulo:'Saúde! 🍻', texto:'Até o ' + D.titulo + ' 2027'};
+  if(!t) return;
+  const k = JSON.stringify(t); if(k === ultimaTela) return; ultimaTela = k;
+  post('/memelhao-controle', {k:K, acao:'tela', tela:t});
+}
 // ---------- o que o celular mostra (espelho do telão) ----------
 let ultimaTela = '';
 function telaPara(s){
@@ -282,7 +301,7 @@ function counts(n){ const r = resultado && resultado.perguntas ? resultado.pergu
 function render(){
   clearTimeout(timer); clearInterval(poll); clearInterval(countdown); setProg(0); liveUpd = null;
   const s = S[cur];
-  if(D){ musicaPara(s); telaPara(s); }
+  if(D){ musicaPara(s); telaPara(s); if(['resultado','podio','fim'].includes(s.t)) setTimeout(() => telaDepois(s), 400); }
   if(s.t === 'loading'){
     stage.innerHTML = '<div class="center"><p style="font-family:Arial;letter-spacing:.3em;color:#8ecae6;font-size:2.2vh">MEMESPECTIVA 2026</p><img class="logo" src="assets/logo.png" alt="' + esc(D ? D.titulo : 'Show do Memelhão') + '" style="max-height:34vh;margin:2vh auto"><p class="sub" id="ld">' + (D ? 'Carregando mídias…' : 'Digite a chave do apresentador') + '</p>'
       + (D ? '<div style="display:flex;justify-content:center;margin-top:3vh"><div class="qrbox">' + QRSVG + '</div></div><p class="sub">Celulares: ' + esc(VOTE_URL) + '</p><p class="sub">Tudo pronto? <b>F</b> = tela cheia · <b>→</b> = começar</p>'

@@ -25,6 +25,14 @@ h1{font-family:"Arial Black",Arial,sans-serif;color:#ffcc33;font-size:22px;text-
 .pv b{font:italic 900 13px 'Arial Black',Arial;text-transform:uppercase}
 .pv.real{background:#fffdf3;color:#1a1a1a;border-top:6px solid #1747c4}.pv.real b{color:#1747c4}
 .pv.aluc{background:linear-gradient(160deg,#3b0b6e,#7a1fa2);color:#fff;border-top:6px solid #ff7af5}.pv.aluc b{color:#ffb3f7}
+.rbars{width:100%;display:flex;flex-direction:column;gap:8px;text-align:left}
+.rb{display:grid;grid-template-columns:36px 1fr 48px;align-items:center;gap:8px}
+.rb .l{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#dfe6ff 60%,#9fb2e8);color:#1747c4;display:flex;align-items:center;justify-content:center;font:900 16px Arial}
+.rt{position:relative;min-height:38px;border-radius:8px;background:#ffffff1c;overflow:hidden;display:flex;align-items:center}
+.rt div{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#b5121b,#e8412f)}
+.rt span{position:relative;padding:4px 8px;font:13px/1.2 Arial}
+.rb.win .rt div{background:linear-gradient(90deg,#d4a017,#ffcc33)}.rb.win .rt span{color:#3a1a00;font-weight:bold}
+.rb b{font:900 15px Arial;text-align:right}
 .nav{display:block;margin:10px auto 0;padding:10px 18px;border-radius:24px;border:2px solid #ffe9a8;background:linear-gradient(180deg,#e8412f,#8e0c14);color:#fff;font:bold 15px Arial}
 .nav.grande{padding:14px 30px;font-size:18px;background:linear-gradient(180deg,#ffe98a,#ffc61a 60%,#d99a00);color:#3a1a00}
 .nav.leve{background:none;border-color:#ffe27a88;color:#ffe27a}
@@ -90,6 +98,12 @@ function draw(forca){
       }
       return;
     }
+    if(t && t.tipo === 'resultado'){
+      const bars = String(t.extra || '').split('\n').filter(Boolean).map(l => { const [x, pc, tx, win] = l.split('|'); return '<div class="rb' + (win ? ' win' : '') + '"><span class="l">' + esc(x) + '</span><div class="rt"><div style="width:' + (Number(pc) || 0) + '%"></div><span>' + esc(tx) + '</span></div><b>' + (Number(pc) || 0) + '%</b></div>'; }).join('');
+      tl.innerHTML = '<div class="tela"><span class="tt">' + esc(t.titulo) + '</span>' + (t.id ? '<img src="' + TH(t.id, 1000) + '" alt="meme">' : '') + '<span class="ex">' + esc(t.texto) + '</span><div class="rbars">' + bars + '</div></div>'; w.textContent = ''; return; }
+    if(t && t.tipo === 'podio'){
+      const cards = String(t.extra || '').split('\n').filter(Boolean).map(l => { const [h3, idm, p] = l.split('|'); return '<div class="card" style="text-align:center"><div class="tt">' + esc(h3) + '</div>' + (idm ? '<img class="qimg" src="' + TH(idm, 800) + '" alt="">' : '') + '<div class="ex">' + esc(p) + '</div></div>'; }).join('');
+      tl.innerHTML = '<div class="tela"><span class="tt" style="font-size:18px">🏆 ' + esc(t.titulo) + '</span></div><div class="lista">' + (cards || '<p class="tx">Sem votos registrados.</p>') + '</div>'; w.textContent = ''; return; }
     if(t && t.tipo === 'meme'){ tl.innerHTML = '<div class="tela"><span class="tt">' + esc(t.titulo) + '</span><img src="' + TH(t.id, 1200) + '" alt="meme">' + (t.texto ? '<span class="ex">“' + esc(t.texto) + '”</span>' : '') + '</div>'; w.textContent = ''; return; }
     if(t && t.tipo === 'texto'){ tl.innerHTML = '<div class="tela"><span class="tt">' + esc(t.titulo) + '</span><span class="tx">' + esc(t.texto) + '</span>' + (t.extra ? '<span class="ex">' + esc(t.extra) + '</span>' : '') + '</div>'; w.textContent = ''; return; }
     tl.innerHTML = '';
