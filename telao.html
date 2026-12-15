@@ -478,9 +478,9 @@ async function start(k){
   // O Google limita a planilha a 60 leituras por minuto. Se estourar, o n8n responde vazio: esperamos e tentamos de novo,
   // e, se não der, usamos a última cópia boa guardada neste navegador.
   let j = null;
-  for(let tent = 1; tent <= 12 && !j; tent++){
+  for(let tent = 1; tent <= 8 && !j; tent++){
     try{ const r = await fetch(API + '/memelhao-dados?k=' + encodeURIComponent(k) + '&t=' + Date.now(), {cache:'no-store'}); const tx = await r.text(); if(tx.trim()) j = JSON.parse(tx); }catch(e){}
-    if(!j){ if(err) err.textContent = 'O Google pediu um minutinho (limite de leituras da planilha). Tentando de novo… (' + tent + '/12)'; await new Promise(r => setTimeout(r, 6000)); }
+    if(!j){ if(err) err.textContent = 'O Google pediu um minutinho (limite de leituras da planilha). Tentando de novo em 15 s… (' + tent + '/8)'; await new Promise(r => setTimeout(r, 15000)); }
   }
   if(!j){ try{ const c = JSON.parse(localStorage.getItem('memespectiva_D') || 'null'); if(c && c.k === k){ j = c.D; if(err) err.textContent = 'Usando a última cópia salva neste navegador.'; } }catch(e){} }
   if(!j){ if(err) err.textContent = 'Não consegui falar com o n8n agora. Espere 1 minuto e toque em Entrar de novo.'; return; }
