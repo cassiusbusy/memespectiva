@@ -236,7 +236,17 @@ async function post(path, body){ try{ const r = await fetch(API + path, {method:
 let liveUpd = null;
 async function getLive(){ try{ const r = await fetch(API + '/memelhao-contagem?t=' + Date.now(), {cache:'no-store'}); const j = await r.json(); if(j && j.perguntas) resultado = Object.assign({}, resultado || {}, {perguntas: j.perguntas}); }catch(e){} return resultado; }
 document.addEventListener('visibilitychange', () => { if(!document.hidden && liveUpd && S[cur] && S[cur].t === 'pergunta') liveUpd(); });
-async function getRes(){ try{ const r = await fetch(API + '/memelhao-resultado?k=' + encodeURIComponent(K), {cache:'no-store'}); resultado = await r.json(); }catch(e){} return resultado; }
+async function getRes(){
+  for(let tent = 1; tent <= 4; tent++){
+    try{ const r = await fetch(API + '/memelhao-resultado?k=' + encodeURIComponent(K) + '&t=' + Date.now(), {cache:'no-store'}); const tx = await r.text(); const j = tx.trim() ? JSON.parse(tx) : null;
+      if(j && j.ok){ resultado = j; try{ localStorage.setItem('memespectiva_res', tx); }catch(e){} return resultado; } }catch(e){}
+    await new Promise(r => setTimeout(r, 5000));
+  }
+  // plano B: contagem leve (1 leitura) ou a última apuração guardada neste navegador
+  await getLive();
+  if(!(resultado && resultado.perguntas && resultado.perguntas.length)){ try{ const c = JSON.parse(localStorage.getItem('memespectiva_res') || 'null'); if(c && c.ok) resultado = c; }catch(e){} }
+  return resultado;
+}
 
 function setProg(ms){ prog.style.transition='none'; prog.style.width='0'; if(ms){ void prog.offsetWidth; prog.style.transition='width '+ms+'ms linear'; prog.style.width='100%'; } }
 
@@ -465,12 +475,17 @@ function atualizaStatus(){
 }
 async function start(k){
   const err = document.getElementById('kerr');
-  try{
-    const r = await fetch(API + '/memelhao-dados?k=' + encodeURIComponent(k), {cache:'no-store'});
-    const j = await r.json();
-    if(!j.ok){ if(err) err.textContent = 'Chave errada.'; return; }
-    K = k; D = j; try{ sessionStorage.setItem('memespectiva_k', k); }catch(e){}
-  }catch(e){ if(err) err.textContent = 'Não consegui falar com o n8n: ' + e; return; }
+  // O Google limita a planilha a 60 leituras por minuto. Se estourar, o n8n responde vazio: esperamos e tentamos de novo,
+  // e, se não der, usamos a última cópia boa guardada neste navegador.
+  let j = null;
+  for(let tent = 1; tent <= 12 && !j; tent++){
+    try{ const r = await fetch(API + '/memelhao-dados?k=' + encodeURIComponent(k) + '&t=' + Date.now(), {cache:'no-store'}); const tx = await r.text(); if(tx.trim()) j = JSON.parse(tx); }catch(e){}
+    if(!j){ if(err) err.textContent = 'O Google pediu um minutinho (limite de leituras da planilha). Tentando de novo… (' + tent + '/12)'; await new Promise(r => setTimeout(r, 6000)); }
+  }
+  if(!j){ try{ const c = JSON.parse(localStorage.getItem('memespectiva_D') || 'null'); if(c && c.k === k){ j = c.D; if(err) err.textContent = 'Usando a última cópia salva neste navegador.'; } }catch(e){} }
+  if(!j){ if(err) err.textContent = 'Não consegui falar com o n8n agora. Espere 1 minuto e toque em Entrar de novo.'; return; }
+  if(!j.ok){ if(err) err.textContent = 'Chave errada.'; return; }
+  K = k; D = j; try{ sessionStorage.setItem('memespectiva_k', k); localStorage.setItem('memespectiva_D', JSON.stringify({k, D:j})); }catch(e){}
   buildSlides(); cur = 0; render();
   D.retro.concat(D.perguntas.filter(p => p.arquivo_id).map(p => ({id:p.arquivo_id})), ...D.perguntas.map(p => p.opcoes || [])).forEach(m => { const i = new Image(); i.src = thumb(m.id); });
   await post('/memelhao-controle', {k:K, acao:'reset', titulo:D.titulo});
