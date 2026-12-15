@@ -76,7 +76,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:
 #ctl.oculto{opacity:.12}
 #ctl button{width:42px;height:42px;font-size:18px;border-radius:50%;border:2px solid #ffe9a8;background:linear-gradient(180deg,#e8412f,#8e0c14);color:#fff;line-height:1;padding:0;touch-action:manipulation}
 #ctl button.grande{height:62px;border-radius:24px;background:linear-gradient(180deg,#ffe98a,#ffc61a 60%,#d99a00);color:#3a1a00;font-size:22px}
-@media (pointer:coarse){ #hint{display:none} }
+#hint{display:none}
 @media (pointer:coarse) and (orientation:portrait){ #stage::after{content:"↻ Gire o celular para deitado";position:fixed;top:8px;left:50%;transform:translateX(-50%);font:14px Arial;color:#ffe27a;background:#04103fcc;padding:4px 10px;border-radius:12px} }
 .rsplit{position:absolute;inset:0;display:grid;grid-template-columns:52vw 1fr}
 .rsplit .palco{border-right:.5vh solid #ffd54a}
@@ -434,8 +434,7 @@ document.addEventListener('keydown', e => {
 });
 // ---------- controles de toque (celular / tablet) ----------
 (function(){
-  const toque = matchMedia('(pointer:coarse)').matches || /[?&]controles=1/.test(location.search);
-  if(!toque) return;
+  // botões aparecem em qualquer aparelho (no computador também), para ninguém ficar preso numa tela
   const bar = document.createElement('div'); bar.id = 'ctl';
   bar.innerHTML = '<button data-a="prev" aria-label="Voltar">◀</button><button data-a="pausa" aria-label="Pausar">⏯</button><button data-a="U" aria-label="Ajuda dos universitários">🎓</button><button data-a="I" aria-label="Ajuda do IPPUC">🏛️</button><button data-a="cheia" aria-label="Tela cheia">⛶</button><button data-a="next" class="grande" aria-label="Avançar">▶</button>';
   document.body.appendChild(bar);
@@ -448,6 +447,9 @@ document.addEventListener('keydown', e => {
   document.addEventListener('touchend', e => { mostra(); if(x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
     if(e.target.closest && (e.target.closest('#ctl') || e.target.closest('input,button'))) return;
     if(Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) { dx < 0 ? next() : prev(); } }, {passive:true});
+  document.addEventListener('mousemove', mostra);
+  // no computador, clicar em qualquer lugar da tela (fora de botões e campos) também avança
+  stage.addEventListener('click', e => { if(matchMedia('(pointer:coarse)').matches) return; if(e.target.closest('button,input,a,.cx,.qrc,#ctl,.livrebox')) return; if(S[cur] && S[cur].t !== 'loading') next(); });
   mostra();
 })();
 function atualizaStatus(){
