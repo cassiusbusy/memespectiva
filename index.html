@@ -140,7 +140,7 @@ async function telaVideo(k, titulo, sub, depois, passo){
 let J = null;
 function jogo(){
   J = {i:0, respostas:{}};
-  fila(['abertura', ...D.perguntas.map(p => 'v' + p.numero), 'apuracao', 'final']);
+  fila(['abertura', ...D.perguntas.map(p => 'v' + p.numero), 'apuracao']);
   D.perguntas.forEach(p => { if(p.vinheta) D.midia['v' + p.numero] = p.vinheta; });
   para();
   app.innerHTML = topo('Jogo') + '<div class="tela"><span class="tt">Show do Memelhão</span><span class="tx">5 perguntas, valendo nada (mas com muita honra).<br>Responda e descubra se você pensa como o setor.</span><span class="ex">🔊 Aumente o som</span>' + btn('▶ Começar', 'ouro', 'go') + '</div>';
@@ -148,7 +148,7 @@ function jogo(){
 }
 function passoJogo(){
   const p = D.perguntas[J.i];
-  if(!p){ return telaVideo('apuracao', 'Queimando os votos…', 'como manda a tradição', () => telaVideo('final', '', '', fimJogo, 'Encerramento'), 'Apuração'); }
+  if(!p){ return telaVideo('apuracao', 'Queimando os votos…', 'como manda a tradição', fimJogo, 'Apuração'); }
   const k = 'v' + p.numero;
   if(p.vinheta && !J['viu' + p.numero]){ J['viu' + p.numero] = 1; return telaVideo(k, 'Posso perguntar?', p.valendo, passoJogo, 'Pergunta ' + (J.i+1) + ' de ' + D.perguntas.length); }
   pergunta(p);
@@ -190,9 +190,10 @@ function retro(){
   D.retro.forEach((id,i) => ps.push({t:'meme', id, i}));
   if(D.artigos.length){ ps.push({t:'secao', h:'Lei Complementar do Happy Hour nº 1/2026', s:'Artigos propostos pelo setor'}); D.artigos.forEach((x,i) => ps.push({t:'artigo', x, i})); }
   if(D.previsoes.length){ ps.push({t:'secao', h:'Previsões 2027', s:'Inteligência Real × Inteligência Alucinatória'}); D.previsoes.forEach(x => ps.push({t:'prev', x})); }
+  if(D.midia.final) ps.push({t:'video', k:'final'});
   ps.push({t:'fim'});
   R = {ps, i:-1, pausado:false};
-  baixa('musica');
+  baixa('musica').then(() => D.midia.final && baixa('final'));
   app.innerHTML = topo('Memespectiva') + '<div class="tela"><span class="tt">Memespectiva 2026</span><span class="tx">A retrospectiva que ninguém pediu, em memes.</span><span class="ex">🔊 Com música. Aumente o som.</span>' + btn('▶ Começar', 'ouro', 'go') + '</div>';
   document.getElementById('go').onclick = async () => {
     const m = MID.musica || null; if(m){ musica = new Audio(m.url); musica.loop = true; }
@@ -222,6 +223,7 @@ function vaiRetro(i){
     new Image().src = R.ps[R.i + 1] && R.ps[R.i + 1].id ? TH(R.ps[R.i + 1].id, 1200) : '';
     return;
   }
+  if(p.t === 'video'){ const aqui = R.i; return telaVideo(p.k, 'Encerramento', '', () => { if(location.hash === '#retro' && R && R.i === aqui) vaiRetro(aqui + 1); }, 'Memespectiva'); }
   let corpo;
   if(p.t === 'secao') corpo = '<div class="tela" style="margin:30px 0"><span class="tt" style="font-size:18px">' + esc(p.h) + '</span><span class="tx">' + esc(p.s) + '</span></div>';
   else if(p.t === 'artigo') corpo = '<div class="folha"><span class="tt" style="color:#b5121b">Lei Complementar do Happy Hour nº 1/2026</span><p><b>Art. ' + (p.i+1) + 'º</b> ' + esc(p.x.absurdo) + '</p>' + (p.x.serio ? '<p class="par"><b>Parágrafo único.</b> ' + esc(p.x.serio) + '</p>' : '') + '<p class="ass">Proposto por ' + esc(p.x.nome) + '</p></div>';
