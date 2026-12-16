@@ -1,0 +1,173 @@
+{
+ "titulo": "Show do Memelhão",
+ "segRetro": 5,
+ "midia": {
+  "abertura": "1dLS9eHF6yxQHwsq6mFAK22EaHY3MYaNf",
+  "apuracao": "1xieP2NFlONgFvjGM-q7_8NXjyAsOU_kP",
+  "musica": "1acCsVn2tffi_AIr16sGvP5CjaxcEiUu9",
+  "final": "1Ql7B3FqE_L8vc6FbVk_PwZ1jBV-9BeAQ"
+ },
+ "retro": [
+  "1Ox5yEz0iCo6XR1aAGs-9mEmz296Kfavh",
+  "1Rl8MpLW57JD2MXUCrZxC2x_IN24CQ90_",
+  "1eSNKvVCioQX-j8Bz1dGqGUzssuCLBwcA",
+  "116h67zsRO1DB0RKoP8DaKtpApLOnUhv6",
+  "10N6fUd8la-vJaBdiDUoCFoBA5s1xWTxu",
+  "1WV0lTNDx1spyHDC5GeTSkhWExF7uEVsV",
+  "1sz047BvTK8UleoB1ENMXlvbKoCqqYYx3",
+  "1Ok974EVATkACUfDzoHKMSGOVi4WlaPcV",
+  "1kU796dWQvNArvfJZ7nFi-89QNq0Rvhuz",
+  "1vLeruAQqg-VwUDsChpLnp8fEYzvnitc2",
+  "1nGh9VCL2x7NlqYXSUxcjfhdTqnisYTva",
+  "1KEqPfU10ux0w8tmg60xmJe6uP_cbsMiw",
+  "19ohueKdTE1uk_tAqE4LwzcZjEMOCBKlV",
+  "1ZrLRGpziOhx81VZMgIlqqJLfRUSt5OBh",
+  "11jEivMYXUPjVo_u6xaYS7zCciQzLr7Tp",
+  "10aaztgGW0ZIAIiSkvzGwocvFkhXYAbdI",
+  "1QDhEnD6i5ksu1-KFpkhZx8dMyDdZFAJR",
+  "1IqNl0gYd7duceJpUEs3GkV9nn-xN4Pux",
+  "11IuSrWeOTNhfS6EPEsoRvdaBjHQeACQ6",
+  "1LpH6YUBDO21Weh4O77Z3Y19o-S3flq6K"
+ ],
+ "artigos": [
+  {
+   "nome": "Thomaz",
+   "absurdo": "Por meio deste artigo, fica decretado que, de hoje em diante, e até a aposentadoria, o happy hour será, no mínimo, semanal.",
+   "serio": "Fica proibido não dar bom dia ao chegar na sala de trabalho, bem como não dar um até amanhã ou um bom fim de semana, ao sair."
+  },
+  {
+   "nome": "Cassius",
+   "absurdo": "Fica criado o programa \"Minha Audiência Pública, Minha Cerveja\", no qual cada cidadão terá direito a uma cota de cerveja para ser distribuída entre os representantes da população durante as audiências.",
+   "serio": "Fica instituído o programa de incentivo à participação popular nas audiências públicas, garantindo que todos os cidadãos tenham acesso a informações e possam expressar suas opiniões de forma eficaz, por meio de canais de comunicação acessíveis e transparentes."
+  }
+ ],
+ "previsoes": [
+  {
+   "nome": "Thomaz",
+   "real": "Em 2027, teremos a primeira IA diretora do IPPUC. A DiretorIA. Ela tornará as reuniões de segunda mais rápidas e produtivas.",
+   "aluc": "Em 2027, todos os projetos do IPPUC serão discutidos em reuniões intergalácticas via holograma, com participação de extraterrestres interessados em urbanismo!"
+  },
+  {
+   "nome": "Cassius",
+   "real": "Vamos fazer muitos novos \"produtos\" com trocadilhos toscos com IA, já chegar a dar uma ApatI.A.",
+   "aluc": "Em 2027, a cidade será reconhecida pela primeira vez como a capital mundial do \"trocadilho de trocalhI.A.s\", onde todo mundo terá mais de 99 desafios com as múltiplas I.A.s criadas para cada um."
+  }
+ ],
+ "perguntas": [
+  {
+   "numero": 1,
+   "tipo": "meme",
+   "pergunta": "Você concorda com este meme?",
+   "img": "1Ox5yEz0iCo6XR1aAGs-9mEmz296Kfavh",
+   "opcoes": [],
+   "alts": [
+    "Discordo, trabalho por hobby",
+    "Discordo e vou falar com a Ana",
+    "Concordo, mas não posso assumir em público",
+    "Concordo e EU sou o meme"
+   ],
+   "comentario": "Com esse resultado é possível estimar quem já gastou o 13º",
+   "vinheta": "1qq1Er-XKFP8D0KQV_0D2PKM4sf5gyeX5",
+   "valendo": "Valendo 4 professoras angelas e 1 dalton freeman",
+   "votos": {
+    "A": 0,
+    "B": 3,
+    "C": 3,
+    "D": 1
+   }
+  },
+  {
+   "numero": 2,
+   "tipo": "meme",
+   "pergunta": "Você concorda com este meme?",
+   "img": "11jEivMYXUPjVo_u6xaYS7zCciQzLr7Tp",
+   "opcoes": [],
+   "alts": [
+    "Nunca aconteceu",
+    "É raro",
+    "É raro, mas acontece",
+    "É raro, mas acontece com frequência"
+   ],
+   "comentario": "Não é o que você tá pensando, essa \"nova etapa\" é uma prima minha",
+   "vinheta": "18CiIDN_lXxPpBeot90ujMscSS_uji3SQ",
+   "valendo": "Valendo 1 nova etapa e 196 contribuições",
+   "votos": {
+    "A": 0,
+    "B": 0,
+    "C": 1,
+    "D": 6
+   }
+  },
+  {
+   "numero": 3,
+   "tipo": "meme",
+   "pergunta": "Você concorda com este meme?",
+   "img": "1nGh9VCL2x7NlqYXSUxcjfhdTqnisYTva",
+   "opcoes": [],
+   "alts": [
+    "Quero votar contra porque faltou desafios.",
+    "Discordo e fiquei ofendido",
+    "Desafio é aguentar mais essa votação",
+    "Vou votar a favor para não ter mais desafios"
+   ],
+   "comentario": "É aquele ditado, a vida é feita de desafios... mas acho que Deus nos confundiu com o Sylvester Stallone",
+   "vinheta": "1tRcDGVhnMRLvv5sQz4XHkZ_9Val9soDh",
+   "valendo": "Valendo 99 veroniquetes",
+   "votos": {
+    "A": 4,
+    "B": 1,
+    "C": 0,
+    "D": 2
+   }
+  },
+  {
+   "numero": 4,
+   "tipo": "meme",
+   "pergunta": "Você concorda com este meme?",
+   "img": "1LpH6YUBDO21Weh4O77Z3Y19o-S3flq6K",
+   "opcoes": [],
+   "alts": [
+    "Zero identificação",
+    "Me sinto atacado",
+    "Concordo e EU sou o meme",
+    "Isso é um documentário?!"
+   ],
+   "comentario": "Mascote do PD é o Burnoutinho!",
+   "vinheta": "1gCikZ82kke-xsAKqWQJezOHvMPDJcM9R",
+   "valendo": "Valendo 1 zoneamento e 16 planos setoriais",
+   "votos": {
+    "A": 0,
+    "B": 2,
+    "C": 2,
+    "D": 3
+   }
+  },
+  {
+   "numero": 5,
+   "tipo": "escolha_meme",
+   "pergunta": "Qual outro meme é muito ruim?",
+   "img": "",
+   "opcoes": [
+    "1sz047BvTK8UleoB1ENMXlvbKoCqqYYx3",
+    "1Ok974EVATkACUfDzoHKMSGOVi4WlaPcV",
+    "1kU796dWQvNArvfJZ7nFi-89QNq0Rvhuz",
+    "19ohueKdTE1uk_tAqE4LwzcZjEMOCBKlV"
+   ],
+   "alts": [
+    "Meme A",
+    "Meme B",
+    "Meme C",
+    "Meme D"
+   ],
+   "comentario": "Vamos fazer mais uma etapa de votação de respescagem?",
+   "vinheta": "1ZLFwrvqOI2zwtNlq7KLydRPt1140aluN",
+   "valendo": "Valendo uma cerveja com \"dingos\"",
+   "votos": {
+    "A": 4,
+    "B": 1,
+    "C": 1,
+    "D": 2
+   }
+  }
+ ]
+}
